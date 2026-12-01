@@ -125,3 +125,5 @@ body {
 .paper p.ref { position: relative; padding-left: 2.2rem; font-size: 1rem; }
 .paper .refnum { position: absolute; left: 0; }
 .paper p.runin strong:first-child { margin-right: 0.4em; }
+.paper-list .study-name { font-size: 1.35rem; line-height: 1.25; }
+.paper-list li.active .study-name, .paper-list li.active a { color: var(--hover); }

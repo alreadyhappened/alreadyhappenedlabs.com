@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Already Happened Labs</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-row wrap">
+    <a class="brand" href="index.html"><span>Already Happened Labs</span><img src="assets/logo.png" alt="" width="60" height="34"></a>
+    <nav class="site-nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="papers.html">Working papers</a>
+    <a href="mission.html">Mission/Ethos</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <ul class="paper-list" id="studies"></ul>
+</main>
+<script>
+fetch("assets/map.json").then(r => r.json()).then(D => {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  document.getElementById("studies").innerHTML = Object.entries(D.studies).map(([id, s]) =>
+    `<li id="${id}">` + (s.link ? `<a href="${s.link}">${esc(s.name)}</a>` : `<span class="study-name">${esc(s.name)}</span>`) +
+    `<p class="date">${esc(s.state)}</p></li>`).join("");
+  if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.classList.add("active"); el.scrollIntoView({block: "center"}); } }
+});
+</script>
+
+</body>
+</html>

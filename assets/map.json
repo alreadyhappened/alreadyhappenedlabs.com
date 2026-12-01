@@ -1,0 +1,151 @@
+{
+  "key": {
+    "evidence": "Evidence",
+    "idea": "Untested idea",
+    "reasoning": "Our reasoning",
+    "gap": "Open question"
+  },
+  "caption": "Illustrative, not data.",
+  "studies_page": "studies.html",
+
+  "route": [
+    { "region": "Mind" },
+    "s01", "s02", "s03", "g5", "s04", "s05", "s06", "s07", "s08", "s09", "s10", "s11", "s12",
+    { "branch": "Digital minds", "items": ["s14", "s15", "s16", "g7"] },
+    "s13", "g1",
+    { "region": "Minds through history" },
+    "s17", "s18", "s19", "s20", "s21", "g4",
+    { "region": "One mind changing" },
+    "s22", "g2", "s23", "s24", "s25", "g3", "s26", "g6"
+  ],
+
+  "nodes": {
+    "s01": { "status": "evidence", "title": "Bodies pursue goals their genes don't spell out.",
+             "text": "Voltage patterns across cells store target body shapes. Rewrite one and a flatworm grows two heads, and keeps regrowing two when cut. Freed frog cells form new organisms, xenobots, with new behaviours. (Levin)" },
+    "s02": { "status": "idea", "title": "Forms come into matter from a space of patterns.",
+             "text": "Matter doesn't build forms from scratch. They appear in whatever can host them. (Levin)" },
+    "s03": { "status": "idea", "title": "Archetypes are patterns of the same kind.",
+             "text": "They aren't learned one person at a time, they recur across cultures, and they pull behaviour towards particular forms. (Jung)" },
+    "g5":  { "gap": "later", "title": "Does the pattern space extend into the psyche?" },
+    "s04": { "status": "idea", "title": "Mind and matter share one ground.",
+             "text": "A meaningful coincidence is one pattern appearing in both at once. (Jung and Pauli)" },
+    "s05": { "status": "reasoning", "title": "Synchronicity is a shared source, not a cause.",
+             "text": "The mind doesn't make the event happen. The same pattern shows up in both." },
+    "s06": { "status": "idea", "title": "The world is maintained, not finished.",
+             "text": "A body's cells turn over while its pattern holds the shape. The world may work the same way. (Whitehead, Kastrup, Levin)" },
+    "s07": { "status": "reasoning", "title": "A person's state of mind is one factor in how events unfold.",
+             "text": "Not by moving matter, but because one pattern is active in the person and the situation. Like two organs under one hormone, they change together." },
+    "s08": { "status": "idea", "title": "Some patterns are agents.",
+             "text": "A persistent thought can hold itself together and recruit its host. Addictions argue for themselves and find new routes when blocked. Family patterns resurface in people determined not to repeat them. (James, Levin, Jung)" },
+    "s09": { "status": "idea", "title": "Mind comes first. Matter sits inside it. Life is an interface.",
+             "text": "Cognition is the largest circle, physical things sit within it, and living things are the part of matter best at hosting rich patterns. Mind is concentrated in life, not created there. (Levin)",
+             "drawings": ["nested-venn"] },
+    "s10": { "status": "idea", "title": "Agency comes in degrees.",
+             "text": "A bacterium's goals reach micrometres and seconds; a person's, years and continents. Cell, organ and organism are stable points on a continuum of integration. (Levin)" },
+    "s11": { "status": "evidence", "title": "Integration can come undone and be restored.",
+             "text": "A cancer cell disconnects from the body's signalling and pursues its own goal. Reconnecting the cells has reversed tumours in tadpoles. (Levin)" },
+    "s12": { "status": "evidence", "title": "Change a goal and the system brings in what it needs.",
+             "text": "Rewrite one stored target and brain, eyes and nerves follow, none of them specified. (Levin)" },
+    "s13": { "status": "reasoning", "title": "The patterns that come in may be goals.",
+             "text": "A passive pattern is a form a system can take. An agentic one draws systems towards it." },
+    "g1":  { "gap": "start", "title": "Where does this predict something ordinary psychology doesn't?",
+             "studies": ["attention-measures", "shifting-attention"] },
+
+    "s14": { "status": "reasoning", "title": "Does an AI system meet the tests for a mind?",
+             "text": "Goals, new routes, resistance to interference." },
+    "s15": { "status": "reasoning", "title": "Do personas act as agents inside a model?" },
+    "s16": { "status": "reasoning", "title": "AI is a new channel for patterns to reach people." },
+    "g7":  { "gap": "later", "title": "How much of persuasion can be read from inside a model?",
+             "studies": ["persuasion-and-ai"] },
+
+    "s17": { "status": "idea", "title": "Cultures swing between attending to wholes and to parts.",
+             "text": "Early Greece to late Rome, Renaissance to Enlightenment, Romanticism to modernism. (McGilchrist)" },
+    "s18": { "status": "reasoning", "title": "The swing is in integration, not reach.",
+             "text": "Modern societies reach further than ever. Their parts have come loose from the whole, like cells in a tumour." },
+    "s19": { "status": "reasoning", "title": "The high points held precision inside the whole.",
+             "text": "Two things, usually pulling against each other, both high at once.",
+             "drawings": ["two-curves", "one-tendency"] },
+    "s20": { "status": "reasoning", "title": "The swing drifts.",
+             "text": "Precision is stored in writing, tools and institutions. Wholeness has to be regained by each generation." },
+    "s21": { "status": "reasoning", "title": "The drift looks steeper from any low point.",
+             "drawings": ["perspective", "long-view"] },
+    "g4":  { "gap": "start", "title": "Is the swing real, and measurable?",
+             "studies": ["which-way-portraits-face", "things-given-agency-in-writing"] },
+
+    "s22": { "status": "evidence", "title": "Attention can change mode within minutes.",
+             "text": "People raised in two cultures switch between context-focused and object-focused attention when either culture is brought to mind. (Nisbett, Kitayama)" },
+    "g2":  { "gap": "start", "title": "Do psychological patterns pass the tests for agency?",
+             "studies": ["shifting-attention"] },
+    "s23": { "status": "reasoning", "title": "A person's deepest aim is a set point.",
+             "text": "Change it and much else reorganises: moods, habits, which patterns are active. Like the worm's second head, old set points persist." },
+    "s24": { "status": "reasoning", "title": "The unconscious is real.",
+             "text": "A split-off complex is a part pursuing its own goal. Integration brings it back. (Jung)" },
+    "s25": { "status": "reasoning", "title": "Change only the aim, and untrained areas of life should move together." },
+    "g3":  { "gap": "start", "title": "Does aiming at integration act as a set point?",
+             "studies": ["changing-an-aim", "peripheral-garden"] },
+    "s26": { "status": "reasoning", "title": "One pattern can appear in a mind and in events at once." },
+    "g6":  { "gap": "later", "title": "Do inner changes track outer events beyond chance?",
+             "studies": ["pattern-journal"] }
+  },
+
+  "studies": {
+    "attention-measures":             { "name": "Attention measures", "state": "planned" },
+    "shifting-attention":             { "name": "Shifting attention", "state": "planned" },
+    "persuasion-and-ai":              { "name": "Persuasion and AI", "state": "under way" },
+    "which-way-portraits-face":       { "name": "Which way portraits face", "state": "completed", "link": "papers/which-cheek.html" },
+    "things-given-agency-in-writing": { "name": "Things given agency in writing", "state": "under way" },
+    "changing-an-aim":                { "name": "Changing an aim", "state": "planned" },
+    "peripheral-garden":              { "name": "Peripheral garden", "state": "planned" },
+    "pattern-journal":                { "name": "Pattern journal", "state": "planned" }
+  },
+
+  "questions": [
+    { "id": "q01", "at": "s07", "text": "If our ability to shape what comes through us also came from somewhere, where does agency sit?" },
+    { "id": "q02", "at": "s12", "text": "In a person, who changes the goal?" },
+    { "id": "q03", "at": "s08", "text": "Why these patterns and not others?" },
+    { "id": "q04", "at": "s05", "text": "How do you tell a shared pattern from finding meaning everywhere?" },
+    { "id": "q05", "at": "s17", "text": "Human, or Western?" },
+    { "id": "q06", "at": "s20", "text": "Can wholeness be stored and passed on?" }
+  ],
+
+  "drawings": {
+    "nested-venn": {
+      "kind": "nested-venn",
+      "circles": ["Cognition", "Physical things", "Life"]
+    },
+    "two-curves": {
+      "kind": "lines",
+      "x": ["Archaic", "Classical Greece", "Late Rome", "Medieval", "Renaissance", "Enlightenment", "Romanticism", "Today"],
+      "y": [0, 1],
+      "series": [
+        { "name": "Integration",     "values": [0.88, 0.90, 0.42, 0.79, 0.85, 0.38, 0.54, 0.12] },
+        { "name": "Differentiation", "values": [0.12, 0.75, 0.62, 0.29, 0.79, 0.88, 0.83, 0.97] }
+      ],
+      "shade": { "at": ["Classical Greece", "Renaissance"], "label": "Both high" }
+    },
+    "one-tendency": {
+      "kind": "tendency",
+      "x": ["Archaic", "Classical Greece", "Late Rome", "Medieval", "Renaissance", "Enlightenment", "Romanticism", "Today"],
+      "values": [0.75, 0.02, -0.43, 0.52, 0.00, -0.55, -0.28, -0.88],
+      "top": "Whole", "bottom": "Parts", "zero": "Balance"
+    },
+    "perspective": {
+      "kind": "perspective",
+      "from": "one-tendency",
+      "panels": [
+        { "label": "From late Rome", "until": "Late Rome" },
+        { "label": "From today", "until": "Today", "beyond": "?" }
+      ]
+    },
+    "long-view": {
+      "kind": "lines",
+      "x": ["50,000 years ago", "10,000", "5,000", "2,500", "1,000", "500", "200", "today"],
+      "y": [0, 1],
+      "series": [
+        { "name": "Integration", "values": [0.08, 0.21, 0.42, 0.62, 0.69, 0.75, 0.66, 0.56] },
+        { "name": "Precision",   "values": [0.04, 0.12, 0.28, 0.40, 0.47, 0.57, 0.78, 1.00] }
+      ],
+      "shade": { "from": "500", "to": "today", "label": "Recent dip" }
+    }
+  }
+}
