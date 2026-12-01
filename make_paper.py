@@ -233,6 +233,9 @@ def web_page(title, authors, lead_html, body, slug, psyarxiv):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t} · Already Happened Labs</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../assets/paper-web.css">
 </head>
