@@ -1,0 +1,92 @@
+/* Working paper pages on the site: same LaTeX-article look as the PDF, sized for screens. */
+
+@font-face { font-family: "LM Roman 10"; src: url("fonts/lmroman10-regular.otf"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "LM Roman 10"; src: url("fonts/lmroman10-italic.otf"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "LM Roman 10"; src: url("fonts/lmroman10-bold.otf"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "LM Roman 10"; src: url("fonts/lmroman10-bolditalic.otf"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman12-regular.otf"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman12-bold.otf"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "LM Roman 8"; src: url("fonts/lmroman8-regular.otf"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "LM Math"; src: url("fonts/latinmodern-math.otf"); font-weight: 400; font-display: swap; }
+
+.latex {
+  --title: #213650; --link: #19706f;
+  /* 1em here plays the part of LaTeX's 10.95pt */
+  font-size: 19px;
+  max-width: 40em; margin: 0 auto; padding: 3.2em 0 5em;
+  font-family: "LM Roman 10", "LM Math", serif;
+  line-height: 1.242;
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+  font-kerning: normal; font-variant-ligatures: common-ligatures;
+  color: #000;
+}
+.latex a { color: var(--link); text-decoration: none; overflow-wrap: anywhere; }
+.latex a:hover { text-decoration: underline; }
+
+/* title block */
+.latex .titleblock { text-align: center; margin-bottom: 1.6em; }
+.latex h1 {
+  font-family: "LM Roman 12", "LM Math", serif; font-weight: 700;
+  font-size: 1.817em; line-height: 1.2; color: var(--title);
+  margin: 0 0 0.75em; text-align: center; hyphens: none; letter-spacing: 0;
+}
+.latex .author { font-family: "LM Roman 12", serif; font-size: 1.096em; margin: 0; text-align: center; }
+.latex .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.7em; margin-top: 1.3em; }
+.latex .actions a {
+  font-family: "LM Roman 10", serif; font-size: 0.9em; color: var(--link);
+  border: 1px solid currentColor; padding: 0.35em 0.9em; border-radius: 2px; text-decoration: none;
+}
+.latex .actions a:hover { background: var(--link); color: #fff; text-decoration: none; }
+
+/* figures */
+.latex figure { margin: 1.2em 0; text-align: center; }
+.latex figure img { max-width: 82%; height: auto; display: inline-block; }
+.latex figure.lead img { max-width: 62%; }
+.latex figcaption { margin-top: 0.7em; padding: 0 2em; text-align: justify; text-align-last: center; }
+
+/* abstract */
+.latex section.abstract { margin: 0 3.75em 2em; font-size: 0.913em; line-height: 1.2; }
+.latex section.abstract h2 {
+  font-family: "LM Roman 10", serif; font-size: 1em; line-height: 1.2;
+  text-align: center; margin: 0 0 0.3em;
+}
+.latex section.abstract p { text-indent: 1.5em; }
+
+/* sections */
+.latex h2 {
+  font-family: "LM Roman 12", "LM Math", serif; font-weight: 700;
+  font-size: 1.315em; line-height: 1.2; text-align: left; hyphens: none;
+  margin: 1.6em 0 0.57em; letter-spacing: 0; text-transform: none;
+}
+.latex h2 .secnum { margin-right: 1em; }
+.latex h3 { font-family: "LM Roman 12", serif; font-weight: 700; font-size: 1.096em; margin: 1.4em 0 0.6em; }
+
+.latex p { margin: 0; font-size: 1em; line-height: inherit; }
+.latex p + p { text-indent: 1.5em; }
+.latex p.runin { text-indent: 0; margin-top: 0.8em; }
+.latex p.runin strong:first-child { margin-right: 0.6em; }
+
+.latex ul, .latex ol { margin: 0.5em 0; padding-left: 2.2em; }
+.latex li { margin: 0 0 0.18em; padding-left: 0.2em; font-size: 1em; line-height: inherit; }
+.latex ul { list-style: none; }
+.latex ul > li { position: relative; }
+.latex ul > li::before { content: "•"; position: absolute; left: -1.05em; }
+.latex ul + p, .latex ol + p, .latex figure + p, .latex table + p { text-indent: 0; }
+
+.latex sup { font-family: "LM Roman 8", serif; font-size: 0.68em; line-height: 0; vertical-align: 0.55em; }
+
+.latex table { border-collapse: collapse; margin: 0.9em auto; font-size: 0.913em; }
+.latex th, .latex td { padding: 0.15em 0.7em; text-align: left; border: 0; }
+.latex thead th { border-top: 1px solid #000; border-bottom: 1px solid #000; }
+.latex tbody tr:last-child td { border-bottom: 1px solid #000; }
+
+/* references */
+.latex section.references p.ref { text-indent: 0; padding-left: 2.2em; position: relative; margin-bottom: 0.45em; text-align: left; }
+.latex section.references .refnum { position: absolute; left: 0; }
+
+@media (max-width: 700px) {
+  .latex { font-size: 17px; padding-top: 2em; }
+  .latex section.abstract { margin: 0 0 1.6em; }
+  .latex figure img, .latex figure.lead img { max-width: 100%; }
+  .latex figcaption { padding: 0; }
+}

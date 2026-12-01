@@ -233,16 +233,19 @@ def web_page(title, authors, lead_html, body, slug, psyarxiv):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t} · Already Happened Labs</title>
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../assets/paper-web.css">
 </head>
 <body>
 
 {NAV}
 
 <main class="wrap">
-<article class="paper">
+<article class="latex">
+<header class="titleblock">
   <h1>{t}</h1>
-  {f'<p class="authors">{html.escape(authors)}</p>' if authors else ''}
+  {f'<p class="author">{html.escape(authors)}</p>' if authors else ''}
   <div class="actions">{' '.join(buttons)}</div>
+</header>
 {lead_html}
 {body}
 </article>
@@ -307,7 +310,7 @@ def main():
 
     ctx = Ctx(slug, imgdir)
     lead_html = "\n".join(f'<figure class="lead">{inline(l, ctx)}</figure>' for l in lead)
-    web_body = build_sections(sections, ctx, numbered=False)
+    web_body = build_sections(sections, ctx, numbered=True)
     out = papers / f"{slug}.html"
     out.write_text(web_page(title, authors, lead_html, web_body, slug, a.psyarxiv), encoding="utf-8")
 
