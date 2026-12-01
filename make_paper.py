@@ -5,36 +5,70 @@
 2. Run:
      python3 make_paper.py ~/Downloads/my-paper.md --psyarxiv https://osf.io/preprints/psyarxiv/xxxxx
 
-Creates papers/<slug>.html and papers/<slug>.pdf, and adds the paper to the top
-of the Working papers page. Running it again for the same paper replaces it.
+Creates papers/<slug>.html, papers/<slug>.pdf and papers/<slug>/ (images), and
+adds the paper to the top of the Working papers page. Running it again for the
+same paper replaces it.
+
+The PDF is typeset like a standard LaTeX article (Latin Modern fonts, US Letter).
+
 Options:
-  --psyarxiv URL   link for the "Open on PsyArXiv" button (button is left out if not given)
+  --psyarxiv URL   link for the "Open on PsyArXiv" button (left out if not given)
   --slug NAME      file name to use (default: made from the title)
+  --keep-print     keep the intermediate print HTML (for checking the PDF layout)
 """
-import argparse, html, re, subprocess, sys
+import argparse, base64, html, re, shutil, subprocess, sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+SUP_RUN = r"[⁰¹²³⁴⁵⁶⁷⁸⁹]+(?:\s*[⁰¹²³⁴⁵⁶⁷⁸⁹]+)*"
+
+# ---------------------------------------------------------------- clean Google Docs export
+
+def clean_export(md):
+    # Google Docs writes each inline equation twice: "p\<.001p\<.001", "≥0.15≥0.15", "pp values"
+    md = re.sub(r"(?<![\w.\\])((?:\\?[<>=≥≤]|[A-Za-z]\\?[<>=≥≤])[\d.]+)\1(?![\w])", r"\1", md)
+    md = re.sub(r"\bpp\b(?=\s+values?\b)", "*p*", md)
+    md = re.sub(r"(?<![\w*])p(?=\\?[<>=≤≥]\s*\.?\d)", "*p*", md)
+    md = re.sub(r'(^|[\s(\[])"(?=\S)', "\\1\u201c", md, flags=re.M)
+    md = md.replace('"', "\u201d")
+    # template labels
+    md = re.sub(r"^(#\s*\**)\s*Title:\s*", r"\1", md, count=1, flags=re.M)
+    md = re.sub(r"^(\**)\s*Authors?:\s*", r"\1", md, count=1, flags=re.M)
+    return md
 
 # ---------------------------------------------------------------- markdown -> html
 
 def unescape_md(s):
     return re.sub(r"\\([!-/:-@\[-`{-~])", r"\1", s)
 
-def inline(s):
-    """Inline markdown (as exported by Google Docs) -> HTML."""
+class Ctx:
+    """Collects images so they are written as files instead of inline base64."""
+    def __init__(self, slug, outdir):
+        self.slug, self.outdir, self.n = slug, outdir, 0
+    def image(self, src):
+        m = re.match(r"data:image/(\w+);base64,(.+)", src, flags=re.S)
+        if not m:
+            return src
+        self.n += 1
+        ext = "jpg" if m.group(1) == "jpeg" else m.group(1)
+        name = f"image{self.n}.{ext}"
+        self.outdir.mkdir(parents=True, exist_ok=True)
+        (self.outdir / name).write_bytes(base64.b64decode(m.group(2)))
+        return f"{self.slug}/{name}"
+
+def inline(s, ctx):
     s = s.strip()
     parts, out = re.split(r"(!?\[[^\]]*\]\([^)]*\))", s), []
     for p in parts:
-        m = re.fullmatch(r"(!?)\[([^\]]*)\]\(([^)\s]*)(?:\s+\"[^\"]*\")?\)", p)
+        m = re.fullmatch(r"(!?)\[([^\]]*)\]\(([^)\s]*)(?:\s+\"[^\"]*\")?\)", p, flags=re.S)
         if m:
             bang, text, url = m.groups()
-            url = html.escape(unescape_md(url), quote=True)
             if bang:
-                out.append(f'<img src="{url}" alt="{html.escape(unescape_md(text), quote=True)}">')
+                out.append(f'<img src="{html.escape(ctx.image(url), quote=True)}" alt="">')
             else:
-                out.append(f'<a href="{url}">{fmt(text)}</a>')
+                out.append(f'<a href="{html.escape(unescape_md(url), quote=True)}">{fmt(text)}</a>')
         else:
             out.append(fmt(p))
     return "".join(out)
@@ -44,31 +78,26 @@ def fmt(s):
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
     s = re.sub(r"(?<!\w)_(?!\s)(.+?)(?<!\s)_(?!\w)", r"<em>\1</em>", s)
+    # bare links
+    s = re.sub(r"(?<![\"'>=])(https?://[^\s<]+[^\s<.,;:)])", r'<a href="\1">\1</a>', s)
+    # citation superscripts ¹ ² -> linked superscript numbers
+    def sup(m):
+        nums = re.findall(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]+", m.group(0))
+        return "<sup>" + ",".join(f'<a href="#ref-{n.translate(SUP)}">{n.translate(SUP)}</a>' for n in nums) + "</sup>"
+    s = re.sub(SUP_RUN, sup, s)
     return s
 
 def plain(s):
-    """Heading text without markdown decoration."""
     return re.sub(r"<[^>]+>", "", html.unescape(fmt(s.strip()))).strip()
 
-def blocks_to_html(lines):
+def blocks(lines):
+    """Split markdown lines into blocks: (kind, data)."""
     out, para, lst, table = [], [], None, []
-
     def flush():
         nonlocal para, lst, table
-        if para:
-            out.append(f"<p>{inline(' '.join(para))}</p>"); para = []
-        if lst:
-            tag, items = lst
-            out.append(f"<{tag}>" + "".join(f"<li>{inline(i)}</li>" for i in items) + f"</{tag}>"); lst = None
-        if table:
-            rows = [r for r in table if not re.fullmatch(r"\|?[\s:|-]+\|?", r)]
-            cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
-            if cells:
-                h = "".join(f"<th>{inline(c)}</th>" for c in cells[0])
-                b = "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in cells[1:])
-                out.append(f"<table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>")
-            table = []
-
+        if para: out.append(("p", " ".join(para))); para = []
+        if lst: out.append(lst); lst = None
+        if table: out.append(("table", table)); table = []
     for raw in lines:
         line = raw.rstrip()
         if not line.strip():
@@ -80,7 +109,7 @@ def blocks_to_html(lines):
             flush()
         m = re.match(r"\s*(#{3,6})\s+(.*)", line)
         if m:
-            flush(); out.append(f"<h3>{html.escape(plain(m.group(2)))}</h3>"); continue
+            flush(); out.append(("h3", m.group(2))); continue
         m = re.match(r"\s*([*+-]|\d+[.)])\s+(.*)", line)
         if m:
             tag = "ol" if m.group(1)[0].isdigit() else "ul"
@@ -93,17 +122,51 @@ def blocks_to_html(lines):
         if lst: flush()
         para.append(line.strip())
     flush()
+    return out
+
+def render(bl, ctx, refs=False):
+    out, i = [], 0
+    while i < len(bl):
+        kind, data = bl[i]
+        nxt = bl[i + 1] if i + 1 < len(bl) else None
+        if kind == "p" and re.fullmatch(r"\*\*Figure\s+\d+.*\*\*", data.strip()) and nxt and nxt[0] == "p" \
+                and re.fullmatch(r"!\[[^\]]*\]\([^)]*\)", nxt[1].strip(), flags=re.S):
+            cap = re.fullmatch(r"\*\*(.*)\*\*", data.strip()).group(1)
+            m = re.match(r"(Figure\s+\d+[.:]?)\s*(.*)", cap)
+            out.append(f'<figure>{inline(nxt[1], ctx)}<figcaption><span class="figlabel">{fmt(m.group(1))}</span> {fmt(m.group(2))}</figcaption></figure>')
+            i += 2; continue
+        if kind == "p" and re.fullmatch(r"!\[[^\]]*\]\([^)]*\)", data.strip(), flags=re.S):
+            out.append(f"<figure>{inline(data, ctx)}</figure>")
+        elif kind == "p" and refs and re.match(SUP_RUN, data.strip()):
+            n = re.match(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]+", data.strip()).group(0).translate(SUP)
+            body = re.sub(r"^" + SUP_RUN + r"\s*", "", data.strip())
+            out.append(f'<p class="ref" id="ref-{n}"><span class="refnum">[{n}]</span> {inline(body, ctx)}</p>')
+        elif kind == "p":
+            cls = ' class="runin"' if data.strip().startswith("**") else ""
+            out.append(f"<p{cls}>{inline(data, ctx)}</p>")
+        elif kind == "h3":
+            out.append(f"<h3>{html.escape(plain(data))}</h3>")
+        elif kind in ("ul", "ol"):
+            out.append(f"<{kind}>" + "".join(f"<li>{inline(x, ctx)}</li>" for x in data) + f"</{kind}>")
+        elif kind == "table":
+            rows = [r for r in data if not re.fullmatch(r"\|?[\s:|-]+\|?", r)]
+            cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
+            if cells:
+                h = "".join(f"<th>{inline(c, ctx)}</th>" for c in cells[0])
+                b = "".join("<tr>" + "".join(f"<td>{inline(c, ctx)}</td>" for c in r) + "</tr>" for r in cells[1:])
+                out.append(f"<table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>")
+        i += 1
     return "\n".join(out)
 
 # ---------------------------------------------------------------- read the template
 
 def parse(md_text):
-    # Google Docs puts long base64 images as reference links at the bottom: [image1]: <data:...>
     refs = dict(re.findall(r"^\[([^\]]+)\]:\s*<?([^>\s]+)>?\s*$", md_text, flags=re.M))
     md_text = re.sub(r"^\[[^\]]+\]:\s*<?[^>\s]+>?\s*$", "", md_text, flags=re.M)
     md_text = re.sub(r"!\[([^\]]*)\]\[([^\]]+)\]", lambda m: f"![{m.group(1)}]({refs.get(m.group(2), '')})", md_text)
+    md_text = clean_export(md_text)
 
-    title, authors, sections, cur = None, [], [], None
+    title, authors, lead, sections, cur = None, [], [], [], None
     for line in md_text.splitlines():
         m = re.match(r"\s*(#{1,2})\s+(.*)", line)
         if m and len(m.group(1)) == 1 and title is None:
@@ -111,18 +174,39 @@ def parse(md_text):
         if m:
             cur = (plain(m.group(2)), []); sections.append(cur); continue
         if cur is None:
-            if title is not None and line.strip():
+            if title is None or not line.strip():
+                continue
+            if re.fullmatch(r"\s*!\[[^\]]*\]\([^)]*\)\s*", line, flags=re.S):
+                lead.append(line.strip())
+            else:
                 authors.append(plain(line))
         else:
             cur[1].append(line)
     if not title:
         sys.exit("Couldn't find the title: it should be the first big heading in the doc.")
-    return title, ", ".join(a for a in authors if a), sections
+    return title, ", ".join(a for a in authors if a), lead, sections
 
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:70] or "paper"
 
-# ---------------------------------------------------------------- page
+def build_sections(sections, ctx, numbered):
+    out, n = [], 0
+    for name, lines in sections:
+        is_abs = name.lower() == "abstract"
+        is_refs = name.lower() in ("references", "bibliography")
+        content = render(blocks(lines), ctx, refs=is_refs)
+        if not content.strip():
+            continue
+        if numbered and not (is_abs or is_refs):
+            n += 1
+            head = f'<h2><span class="secnum">{n}</span>{html.escape(name)}</h2>'
+        else:
+            head = f"<h2>{html.escape(name)}</h2>"
+        cls = "abstract" if is_abs else ("references" if is_refs else "")
+        out.append(f'<section id="{slugify(name)}" class="{cls}">\n{head}\n{content}\n</section>')
+    return "\n".join(out)
+
+# ---------------------------------------------------------------- web page
 
 NAV = """<header class="site-header">
   <div class="header-row wrap">
@@ -137,16 +221,10 @@ NAV = """<header class="site-header">
   </div>
 </header>"""
 
-def page(title, authors, sections, slug, psyarxiv):
+def web_page(title, authors, lead_html, body, slug, psyarxiv):
     buttons = [f'<a href="{slug}.pdf" download>Download PDF</a>']
     if psyarxiv:
         buttons.append(f'<a href="{html.escape(psyarxiv, quote=True)}" target="_blank" rel="noopener">Open on PsyArXiv</a>')
-    body = []
-    for name, lines in sections:
-        content = blocks_to_html(lines)
-        if not content.strip():
-            continue  # skip sections left empty
-        body.append(f'  <section id="{slugify(name)}">\n    <h2>{html.escape(name)}</h2>\n{content}\n  </section>')
     t = html.escape(title)
     return f"""<!doctype html>
 <html lang="en">
@@ -165,13 +243,44 @@ def page(title, authors, sections, slug, psyarxiv):
   <h1>{t}</h1>
   {f'<p class="authors">{html.escape(authors)}</p>' if authors else ''}
   <div class="actions">{' '.join(buttons)}</div>
-{chr(10).join(body)}
+{lead_html}
+{body}
 </article>
 </main>
 
 </body>
 </html>
 """
+
+# ---------------------------------------------------------------- PDF (LaTeX article look)
+
+def print_page(title, authors, lead_html, body):
+    t = html.escape(title)
+    head = html.escape(title).replace('"', "'")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{t}</title>
+  <link rel="stylesheet" href="../assets/paper-print.css">
+  <style>@page {{ @top-left {{ content: "{head}"; }} }} @page :first {{ @top-left {{ content: none; }} }}</style>
+</head>
+<body>
+<div class="fontload" aria-hidden="true"><span>0123456789</span><span class="c">{t}</span><span class="m">≥≤</span></div>
+<header class="titleblock">
+  <h1>{t}</h1>
+  {f'<p class="author">{html.escape(authors)}</p>' if authors else ''}
+</header>
+{lead_html}
+{body}
+</body>
+</html>
+"""
+
+def make_pdf(html_path, pdf_path):
+    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                    "--virtual-time-budget=5000", f"--print-to-pdf={pdf_path}", html_path.as_uri()],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def add_to_list(title, authors, slug):
     f = SITE / "papers.html"
@@ -182,23 +291,36 @@ def add_to_list(title, authors, slug):
     s = s.replace("<!-- papers:start -->", "<!-- papers:start -->" + item, 1)
     f.write_text(s)
 
-def make_pdf(html_path, pdf_path):
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={pdf_path}", html_path.as_uri()],
-                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("markdown")
     ap.add_argument("--psyarxiv")
     ap.add_argument("--slug")
+    ap.add_argument("--keep-print", action="store_true")
     a = ap.parse_args()
-    title, authors, sections = parse(Path(a.markdown).expanduser().read_text(encoding="utf-8"))
+    title, authors, lead, sections = parse(Path(a.markdown).expanduser().read_text(encoding="utf-8"))
     slug = a.slug or slugify(title)
-    out = SITE / "papers" / f"{slug}.html"
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(page(title, authors, sections, slug, a.psyarxiv), encoding="utf-8")
-    make_pdf(out, out.with_suffix(".pdf"))
+    papers = SITE / "papers"
+    imgdir = papers / slug
+    if imgdir.exists():
+        shutil.rmtree(imgdir)
+
+    ctx = Ctx(slug, imgdir)
+    lead_html = "\n".join(f'<figure class="lead">{inline(l, ctx)}</figure>' for l in lead)
+    web_body = build_sections(sections, ctx, numbered=False)
+    out = papers / f"{slug}.html"
+    out.write_text(web_page(title, authors, lead_html, web_body, slug, a.psyarxiv), encoding="utf-8")
+
+    # same images, numbered sections, LaTeX-article styling
+    ctx = Ctx(slug, imgdir)
+    lead_html = "\n".join(f'<figure class="lead">{inline(l, ctx)}</figure>' for l in lead)
+    pdf_body = build_sections(sections, ctx, numbered=True)
+    tmp = papers / f"{slug}.print.html"
+    tmp.write_text(print_page(title, authors, lead_html, pdf_body), encoding="utf-8")
+    make_pdf(tmp, out.with_suffix(".pdf"))
+    if not a.keep_print:
+        tmp.unlink()
+
     add_to_list(title, authors, slug)
     print(f"Made papers/{slug}.html and papers/{slug}.pdf, and added it to the Working papers page.")
 

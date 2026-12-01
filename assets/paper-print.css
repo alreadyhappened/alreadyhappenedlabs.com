@@ -1,0 +1,104 @@
+/* PDF styling for working papers: a standard LaTeX article (11pt, Latin Modern, US Letter). */
+
+@font-face { font-family: "LM Roman 10"; src: url("fonts/lmroman10-regular.otf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "LM Roman 10"; src: url("fonts/lmroman10-italic.otf"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "LM Roman 10"; src: url("fonts/lmroman10-bold.otf"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "LM Roman 10"; src: url("fonts/lmroman10-bolditalic.otf"); font-weight: 700; font-style: italic; }
+@font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman12-regular.otf"); font-weight: 400; }
+@font-face { font-family: "LM Roman 12"; src: url("fonts/lmroman12-bold.otf"); font-weight: 700; }
+@font-face { font-family: "LM Roman 8"; src: url("fonts/lmroman8-regular.otf"); font-weight: 400; }
+@font-face { font-family: "LM Math"; src: url("fonts/latinmodern-math.otf"); font-weight: 400; }
+@font-face { font-family: "LM Roman Caps 10"; src: url("fonts/lmromancaps10-regular.otf"); font-weight: 400; }
+
+:root { --title: #213650; --link: #19706f; }
+
+@page {
+  size: letter;
+  margin: 76.1pt 88.3pt 76pt 88.3pt;
+  @top-left { content: ""; font-family: "LM Roman Caps 10"; font-size: 10.95pt; vertical-align: bottom; padding-bottom: 18pt; }
+  @top-right { content: counter(page); font-family: "LM Roman 10"; font-size: 10.95pt; vertical-align: bottom; padding-bottom: 18pt; }
+}
+@page :first {
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: counter(page); font-family: "LM Roman 10"; font-size: 10.95pt; vertical-align: top; padding-top: 22pt; }
+}
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  font-family: "LM Roman 10", "LM Math", serif;
+  font-size: 10.95pt;
+  line-height: 13.6pt;
+  color: #000;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+}
+
+a { color: var(--link); text-decoration: none; }
+strong { font-weight: 700; }
+
+/* ---- title block ---- */
+.titleblock { text-align: center; padding-top: 42pt; margin-bottom: 20pt; }
+.titleblock h1 {
+  font-family: "LM Roman 12", "LM Math", serif; font-weight: 700; font-size: 19.9pt; line-height: 23.9pt;
+  color: var(--title); margin: 0 0 15pt; text-align: center; hyphens: none;
+}
+.titleblock .author { font-family: "LM Roman 12", "LM Math", serif; font-size: 12pt; line-height: 14.5pt; margin: 0; text-align: center; }
+
+figure { margin: 13pt 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 82%; max-height: 3.6in; }
+figure.lead img { max-width: 62%; }
+figcaption { font-size: 10.95pt; line-height: 13.6pt; margin-top: 8pt; text-align: justify; text-align-last: center; padding: 0 2em; }
+
+/* ---- abstract ---- */
+section.abstract { margin: 0 45pt 24pt; font-size: 10pt; line-height: 12pt; }
+section.abstract h2 {
+  font-family: "LM Roman 10", serif; font-weight: 700; font-size: 10pt; line-height: 12pt;
+  text-align: center; margin: 0 0 3pt;
+}
+section.abstract p { text-indent: 1.5em; }
+
+/* ---- sections ---- */
+h2 {
+  font-family: "LM Roman 12", "LM Math", serif; font-weight: 700; font-size: 14.4pt; line-height: 17pt;
+  margin: 23pt 0 8.2pt; text-align: left; break-after: avoid; hyphens: none;
+}
+h2 .secnum { margin-right: 1em; }
+section:not(.abstract):first-of-type h2 { margin-top: 0; }
+h3 {
+  font-family: "LM Roman 12", "LM Math", serif; font-weight: 700; font-size: 12pt; line-height: 14.5pt;
+  margin: 18pt 0 8pt; break-after: avoid;
+}
+
+p { margin: 0; orphans: 2; widows: 2; }
+p + p { text-indent: 1.5em; }
+p.runin { text-indent: 0; margin-top: 9pt; }
+p.runin strong:first-child { margin-right: 0.6em; }
+
+ul, ol { margin: 6pt 0 6pt; padding-left: 2.2em; }
+li { margin: 0 0 2pt; padding-left: 0.2em; }
+ul { list-style: none; }
+ul > li { position: relative; }
+ul > li::before { content: "•"; position: absolute; left: -1.05em; }
+ul + p, ol + p, figure + p, table + p { text-indent: 0; }
+
+sup { font-family: "LM Roman 8", serif; font-size: 7.5pt; line-height: 0; vertical-align: 0.55em; }
+
+table { border-collapse: collapse; margin: 10pt auto; font-size: 10pt; break-inside: avoid; }
+th, td { padding: 2pt 8pt; text-align: left; }
+thead th { border-top: 0.8pt solid #000; border-bottom: 0.5pt solid #000; }
+tbody tr:last-child td { border-bottom: 0.8pt solid #000; }
+
+/* ---- references ---- */
+section.references h2 { margin-top: 23pt; }
+section.references p.ref { text-indent: 0; padding-left: 2.2em; position: relative; margin-bottom: 5pt; font-size: 10.95pt; text-align: left; }
+section.references .refnum { position: absolute; left: 0; }
+
+/* forces the header/page-number fonts to load (margin boxes don't trigger loading) */
+.fontload { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+.fontload .c { font-family: "LM Roman Caps 10"; }
+.fontload .m { font-family: "LM Math"; }

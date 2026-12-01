@@ -116,3 +116,12 @@ body {
   .paper img, .paper table { break-inside: avoid; }
   .paper a { text-decoration: none; }
 }
+.paper figure { margin: 2rem 0; }
+.paper figure img { margin: 0; }
+.paper figure.lead img { max-width: 70%; }
+.paper figcaption { font-size: 0.95rem; margin-top: 0.6rem; }
+.paper sup { font-size: 0.7em; line-height: 0; }
+.paper sup a { text-decoration: none; }
+.paper p.ref { position: relative; padding-left: 2.2rem; font-size: 1rem; }
+.paper .refnum { position: absolute; left: 0; }
+.paper p.runin strong:first-child { margin-right: 0.4em; }
