@@ -1,0 +1,118 @@
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --hover: #6e6e6e;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { padding: 0 3rem; }
+@media (max-width: 800px) { .wrap { padding: 0 1.5rem; } }
+
+/* ---------- header ---------- */
+
+.site-header { border-bottom: 1px solid var(--ink); }
+.site-nav {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 2.2rem;
+  padding-top: 1.2rem; padding-bottom: 1.2rem;
+}
+.site-nav a {
+  font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none; color: var(--ink);
+  transition: color 0.15s;
+}
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav a[aria-current="page"] { color: var(--hover); }
+
+/* ---------- home ---------- */
+
+.hero {
+  display: grid; grid-template-columns: 1.1fr 1.6fr; gap: 1rem;
+  align-items: center; padding: 3rem 0;
+}
+.hero h1 {
+  font-weight: 400; font-size: clamp(2rem, 3vw, 2.9rem); line-height: 1.12;
+  letter-spacing: -0.01em; margin: 0;
+}
+.hero video { display: block; width: 100%; height: auto; transform: scale(1.2); }
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding: 3rem 0; }
+}
+
+/* ---------- brand (logo + name, top left) ---------- */
+
+.header-row {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 0.5rem 2rem;
+}
+.brand {
+  display: flex; align-items: center; gap: 0.8rem;
+  text-decoration: none; color: var(--ink);
+  font-family: var(--mono); font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.brand img { display: block; height: 34px; width: auto; mix-blend-mode: multiply; filter: contrast(1.08); }
+
+/* ---------- working papers list ---------- */
+
+.paper-list { list-style: none; margin: 0; padding: 3rem 0; max-width: 44rem; }
+.paper-list li { border-top: 1px solid var(--ink); padding: 1.2rem 0; }
+.paper-list li:last-child { border-bottom: 1px solid var(--ink); }
+.paper-list a { color: var(--ink); text-decoration: none; font-size: 1.35rem; line-height: 1.25; transition: color 0.15s; }
+.paper-list a:hover { color: var(--hover); }
+.paper-list .authors { margin: 0.35rem 0 0; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; }
+
+/* ---------- single paper ---------- */
+
+.paper { max-width: 42rem; padding: 3.5rem 0 5rem; }
+.paper h1 { font-weight: 400; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.12; letter-spacing: -0.01em; margin: 0; }
+.paper .authors { font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.04em; margin: 1rem 0 0; }
+.paper .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 2rem 0 0; }
+.paper .actions a {
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink); text-decoration: none; border: 1px solid var(--ink); padding: 0.6rem 1rem;
+  transition: color 0.15s, border-color 0.15s;
+}
+.paper .actions a:hover { color: var(--hover); border-color: var(--hover); }
+.paper section { margin-top: 2.8rem; }
+.paper h2 { font-family: var(--mono); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 1rem; }
+.paper h3 { font-weight: 400; font-size: 1.2rem; margin: 1.6rem 0 0.6rem; }
+.paper p, .paper li { font-size: 1.08rem; line-height: 1.6; }
+.paper p { margin: 0 0 1rem; }
+.paper a { color: var(--ink); }
+.paper img { max-width: 100%; height: auto; display: block; margin: 1.5rem 0; }
+.paper table { border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
+.paper th, .paper td { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 0.4rem 0.8rem 0.4rem 0; text-align: left; }
+.paper #abstract p { font-size: 1.15rem; }
+
+/* ---------- PDF / print ---------- */
+
+@page { size: A4; margin: 2.2cm 2.4cm; }
+@media print {
+  .site-header, .paper .actions { display: none; }
+  .wrap { padding: 0; }
+  body { font-size: 10.5pt; }
+  .paper { max-width: none; padding: 0; }
+  .paper h1 { font-size: 22pt; }
+  .paper .authors { font-size: 9pt; }
+  .paper section { margin-top: 18pt; }
+  .paper h2 { font-size: 8.5pt; break-after: avoid; }
+  .paper h3 { font-size: 12pt; break-after: avoid; }
+  .paper p, .paper li { font-size: 10.5pt; line-height: 1.5; orphans: 3; widows: 3; }
+  .paper #abstract p { font-size: 11pt; }
+  .paper img, .paper table { break-inside: avoid; }
+  .paper a { text-decoration: none; }
+}
