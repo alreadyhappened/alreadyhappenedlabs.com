@@ -14,6 +14,7 @@ The PDF is typeset like a standard LaTeX article (Latin Modern fonts, US Letter)
 Options:
   --psyarxiv URL   link for the "Open on PsyArXiv" button (left out if not given)
   --slug NAME      file name to use (default: made from the title)
+  --date "Month Year"  shown under the title on the Working papers list
   --keep-print     keep the intermediate print HTML (for checking the PDF layout)
 """
 import argparse, base64, html, re, shutil, subprocess, sys
@@ -285,12 +286,12 @@ def make_pdf(html_path, pdf_path):
                     "--virtual-time-budget=5000", f"--print-to-pdf={pdf_path}", html_path.as_uri()],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-def add_to_list(title, authors, slug):
+def add_to_list(title, date, slug):
     f = SITE / "papers.html"
     s = f.read_text()
     s = re.sub(rf'\n    <li data-slug="{re.escape(slug)}">.*?</li>', "", s, flags=re.S)
     item = (f'\n    <li data-slug="{slug}"><a href="papers/{slug}.html">{html.escape(title)}</a>'
-            + (f'<p class="authors">{html.escape(authors)}</p>' if authors else "") + "</li>")
+            + (f'<p class="date">{html.escape(date)}</p>' if date else "") + "</li>")
     s = s.replace("<!-- papers:start -->", "<!-- papers:start -->" + item, 1)
     f.write_text(s)
 
@@ -299,6 +300,7 @@ def main():
     ap.add_argument("markdown")
     ap.add_argument("--psyarxiv")
     ap.add_argument("--slug")
+    ap.add_argument("--date", help='month shown on the Working papers list, e.g. "August 2026"')
     ap.add_argument("--keep-print", action="store_true")
     a = ap.parse_args()
     title, authors, lead, sections = parse(Path(a.markdown).expanduser().read_text(encoding="utf-8"))
@@ -324,7 +326,7 @@ def main():
     if not a.keep_print:
         tmp.unlink()
 
-    add_to_list(title, authors, slug)
+    add_to_list(title, a.date, slug)
     print(f"Made papers/{slug}.html and papers/{slug}.pdf, and added it to the Working papers page.")
 
 if __name__ == "__main__":

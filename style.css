@@ -73,7 +73,7 @@ body {
 .paper-list li { padding: 1.2rem 0; }
 .paper-list a { color: var(--ink); text-decoration: none; font-size: 1.35rem; line-height: 1.25; transition: color 0.15s; }
 .paper-list a:hover { color: var(--hover); }
-.paper-list .authors { margin: 0.35rem 0 0; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; }
+.paper-list .date { margin: 0.35rem 0 0; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.04em; }
 
 /* ---------- single paper ---------- */
 
