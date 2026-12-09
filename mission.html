@@ -24,8 +24,51 @@
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap ethos">
+
+  <div class="ethos-row">
+    <p>Encouraging a future where human minds thrive alongside artificial intelligence requires us to understand what minds are.</p>
+    <blockquote>
+      <p>I’ve no doubt we will be able to deal with this new era and adapt to it because I really believe in human ingenuity. I’m sure we will work through it, and then we’ll come out the other side and write a new future. And what I hope would be almost a new Renaissance, a coming together of science and the arts.</p>
+      <cite>Demis Hassabis</cite>
+    </blockquote>
+  </div>
+
+  <div class="ethos-row">
+    <p>Mainstream psychology and the cognitive revolution saw a departure from depth psychology, from the unconscious, and from the inner experience of minds. This appears to be scientifically wrong.</p>
+    <blockquote>
+      <p>But there’s a giant hole between these two categories. We know a lot about the base of the mountain, and a little bit about the top of the mountain, but not much about the way up. In other words, we don’t have an especially refined sense of what the path toward awakening looks like—how to navigate it effectively, where the dangers are, and whether there might be any reasonable, healthy ways of accelerating the process.</p>
+      <cite>Sasha Chapin</cite>
+    </blockquote>
+  </div>
+
+  <div class="ethos-row">
+    <p>There is a space of patterns that physical things draw on. It contains patterns of form (body shapes), behaviour (problem-solving, learning), and at the most complex end, minds. So mind isn’t something matter produces late on; matter is a region of something mind-like throughout.</p>
+  </div>
+
+  <div class="ethos-row break">
+    <p>None of these ideas are particularly new. They have been common themes of philosophy and psychology for centuries.</p>
+    <blockquote>
+      <p>The fact is that certain ideas exist almost everywhere and at all times and can even spontaneously create themselves quite independently of migration and tradition.</p>
+      <cite>Carl Jung</cite>
+    </blockquote>
+  </div>
+
+  <div class="ethos-row break">
+    <p>What is new is the speed and scale with which we can empirically test them. That’s why a core part of this lab is its research function.</p>
+  </div>
+
 </main>
+<script>
+(function () {
+  var rows = document.querySelectorAll(".ethos-row");
+  if (!("IntersectionObserver" in window)) { rows.forEach(function (r) { r.classList.add("seen"); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -20% 0px" });
+  rows.forEach(function (r) { io.observe(r); });
+})();
+</script>
 
 </body>
 </html>

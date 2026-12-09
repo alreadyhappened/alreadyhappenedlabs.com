@@ -69,6 +69,36 @@ body {
 }
 .brand img { display: block; height: 34px; width: auto; mix-blend-mode: multiply; filter: contrast(1.08); }
 
+/* ---------- mission / ethos ---------- */
+
+.ethos { padding: 5rem 3rem 8rem; }
+.ethos-row {
+  display: grid; grid-template-columns: minmax(0, 38rem) minmax(0, 22rem);
+  gap: 6rem; align-items: start; margin: 0 0 4.5rem;
+}
+.ethos-row.break { margin-top: 9rem; }
+.ethos-row > p { margin: 0; font-size: 1.45rem; line-height: 1.55; }
+.ethos blockquote {
+  margin: 0.4rem 0 0; padding: 0; opacity: 0; transform: translateY(12px);
+  transition: opacity 1.2s ease 0.3s, transform 1.2s ease 0.3s;
+}
+.ethos-row.seen blockquote { opacity: 1; transform: none; }
+.ethos blockquote p { margin: 0; font-size: 1rem; line-height: 1.6; font-style: italic; color: #444; }
+.ethos blockquote p::before { content: "“"; }
+.ethos blockquote p::after { content: "”"; }
+.ethos cite {
+  display: block; margin-top: 1rem; font-style: normal;
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+}
+@media (max-width: 900px) {
+  .ethos { padding: 3rem 1.5rem 5rem; }
+  .ethos-row { grid-template-columns: 1fr; gap: 1.8rem; margin-bottom: 3.5rem; }
+  .ethos-row.break { margin-top: 5rem; }
+  .ethos-row > p { font-size: 1.25rem; }
+  .ethos blockquote { padding-left: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ethos blockquote { transition: none; opacity: 1; transform: none; } }
+
 /* ---------- working papers list ---------- */
 
 .paper-list { list-style: none; margin: 0; padding: 3rem 0; max-width: 44rem; }
