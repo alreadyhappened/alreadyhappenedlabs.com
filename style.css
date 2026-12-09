@@ -39,17 +39,18 @@ body {
 /* ---------- home ---------- */
 
 .hero {
-  display: grid; grid-template-columns: 1.1fr 1.6fr; gap: 1rem;
-  align-items: center; padding: 3rem 0;
+  display: grid; grid-template-columns: 1.1fr 1.6fr; gap: 0.5rem;
+  align-items: center; padding: 1.5rem 0; max-width: 50%;
 }
 .hero h1 {
-  font-weight: 400; font-size: clamp(2rem, 3vw, 2.9rem); line-height: 1.12;
+  font-weight: 400; font-size: clamp(1rem, 1.5vw, 1.45rem); line-height: 1.12;
   letter-spacing: -0.01em; margin: 0;
 }
 .hero video { display: block; width: 100%; height: auto; transform: scale(1.2); }
 
 @media (max-width: 800px) {
-  .hero { grid-template-columns: 1fr; padding: 3rem 0; }
+  .hero { grid-template-columns: 1fr; padding: 1.5rem 0; max-width: 50%; }
+  .hero h1 { font-size: 1.1rem; }
   .hero video { transform: none; }
 }
 
