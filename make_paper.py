@@ -330,6 +330,8 @@ def main():
         tmp.unlink()
 
     add_to_list(title, a.date, slug)
+    import subprocess, sys
+    subprocess.run([sys.executable, str(Path(__file__).with_name("stamp.py"))], check=True)
     print(f"Made papers/{slug}.html and papers/{slug}.pdf, and added it to the Working papers page.")
 
 if __name__ == "__main__":
