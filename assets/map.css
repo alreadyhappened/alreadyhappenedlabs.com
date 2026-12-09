@@ -1,45 +1,44 @@
 /* Front-page map */
 
-.map { position: relative; margin: 0 0 6rem; }
-.map-stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.map { position: relative; margin: 2rem 0 7rem; }
+
+/* a canvas: four drawings, left to right, up, down, up, down */
+.map-stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 7% 0; }
 .map-col { outline: none; transition: opacity 0.6s ease; cursor: default; }
+.map-col:nth-child(odd) { transform: translateY(-28%); }
+.map-col:nth-child(even) { transform: translateY(28%); }
 .map-col svg { display: block; width: 100%; height: auto; overflow: visible; }
 .map.focus .map-col:not(.on) { opacity: 0.08; }
 
-/* labels kept from the video */
 .map .lbl { font-family: var(--mono); font-size: 12px; }
 
-/* drawing in, left to right, the first time the map is seen */
-.map .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
-.map .fade, .map .ridge, .map .stream { opacity: 0; }
-.map.in .draw { animation: map-draw 1.6s cubic-bezier(.45, 0, .2, 1) forwards; animation-delay: calc(var(--d, 0s) + var(--col, 0s)); }
-.map.in .draw.slow { animation-duration: 3.2s; }
-.map.in .fade { animation: map-fade 1s ease forwards; animation-delay: calc(var(--d, 0s) + var(--col, 0s)); }
-.map.in .ridge { animation: map-ridge 0.9s ease forwards; animation-delay: calc(var(--d, 0s) + var(--col, 0s)); }
-.map-col:nth-child(1) { --col: 0s; }
-.map-col:nth-child(2) { --col: 0.5s; }
-.map-col:nth-child(3) { --col: 1s; }
-.map-col:nth-child(4) { --col: 1.5s; }
-@keyframes map-draw { to { stroke-dashoffset: 0; } }
-@keyframes map-fade { to { opacity: 1; } }
-@keyframes map-ridge { to { opacity: var(--o, 1); } }
+/* still until hovered; hovering plays the drawing */
+.map .draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.map .ridge { opacity: var(--o); }
+.map .stream { opacity: 0; }
+.map-col.on .draw { animation: map-draw 1.6s cubic-bezier(.45, 0, .2, 1) both; animation-delay: var(--d, 0s); }
+.map-col.on .draw.slow { animation-duration: 3.2s; }
+.map-col.on .fade { animation: map-fade 1s ease both; animation-delay: var(--d, 0s); }
+.map-col.on .ridge { animation: map-ridge 0.9s ease both; animation-delay: var(--d, 0s); }
+@keyframes map-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes map-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes map-ridge { from { opacity: 0; } to { opacity: var(--o, 1); } }
 
 /* patterns streaming out of the big circle */
 .map .stream { fill: none; stroke-width: 1.1; stroke-dasharray: 34 240; stroke-linecap: round; }
-.map.in .stream { opacity: var(--o); animation: map-stream 4.5s linear infinite; animation-delay: calc(var(--d) * -1); }
+.map-col.on .stream { opacity: var(--o); animation: map-stream 4.5s linear infinite; animation-delay: calc(var(--d) * -1); }
 @keyframes map-stream { from { stroke-dashoffset: 274; } to { stroke-dashoffset: 0; } }
-.map .swirl { fill: none; stroke-width: 0.9; opacity: 0.55; animation: map-swirl 3s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -1); }
+.map .swirl { fill: none; stroke-width: 0.9; opacity: 0.55; }
+.map-col.on .swirl { animation: map-swirl 3s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -1); }
 @keyframes map-swirl { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
-.map .surface { opacity: 0; }
-.map.in .surface { animation: map-surface 3.2s ease-in-out infinite; animation-delay: var(--d); }
+.map-col.on .surface { animation: map-surface 3.2s ease-in-out infinite; animation-delay: var(--d); }
 @keyframes map-surface { 0% { opacity: 0; transform: translateY(14px); } 40%, 70% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-2px); } }
 
 /* the wave's runner */
 .map .runner { opacity: 0; transition: opacity 0.4s; }
 
 /* the ring breathes */
-.map .ring { transform-box: fill-box; transform-origin: center; }
-.map.in .fade.ring { animation: map-fade 1s ease forwards, map-breathe 5s ease-in-out 3.5s infinite; animation-delay: calc(var(--d) + var(--col)), 3.5s; }
+.map-col.on .fade.ring { animation: map-fade 1s ease both, map-breathe 5s ease-in-out infinite; animation-delay: var(--d), 3.4s; }
 @keyframes map-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
 
 /* write-up: plain text beside the drawing, no box */
@@ -56,21 +55,21 @@
 }
 .map-write a:hover { color: var(--hover); }
 
-/* phones: the drawings run sideways, one at a time; tap to read */
+/* phones: the drawings run sideways, up and down, one at a time; tap to play and read */
 @media (max-width: 800px) {
-  .map { margin: 0 -1.5rem 4rem; }
+  .map { margin: 1rem -1.5rem 4rem; }
   .map-stage {
     display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-    padding: 0 10vw; gap: 4vw;
+    padding: 16vw 10vw; gap: 4vw;
   }
   .map-stage::-webkit-scrollbar { display: none; }
   .map-col { flex: 0 0 80vw; scroll-snap-align: center; }
-  .map-write { position: static; width: auto; padding: 1rem 1.5rem 0; display: none; }
+  .map-col:nth-child(odd) { transform: translateY(-12%); }
+  .map-col:nth-child(even) { transform: translateY(12%); }
+  .map-write { position: static; width: auto; padding: 0 1.5rem; display: none; }
   .map-write.on { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .map *, .map.in * { animation: none !important; }
-  .map .draw { stroke-dashoffset: 0; }
-  .map .fade, .map .ridge, .map .stream, .map .surface { opacity: var(--o, 1); }
+  .map-col.on * { animation: none !important; }
 }

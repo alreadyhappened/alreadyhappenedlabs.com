@@ -123,7 +123,7 @@
     const cx = 200, cy = 160, n = 13;
     el("circle", { cx, cy, r: 3, fill: "#333", class: "fade" }, s);
     for (let i = 1; i <= n; i++) {
-      const r = 6 + i * 8.6;
+      const r = 5 + i * 7.6;
       const ph = i * 0.7;
       // a ridge: a slightly squashed, wavering loop, broken in a place or two
       const gapA = rnd() * Math.PI * 2, gapW = i % 3 === 0 ? 0.5 : 0.18;
@@ -133,7 +133,7 @@
         const inGap = Math.abs(((a - gapA + Math.PI * 3) % (Math.PI * 2)) - Math.PI) < gapW;
         if (inGap) { pen = false; continue; }
         const rr = r * (1 + 0.05 * Math.sin(3 * a + ph) + 0.03 * Math.sin(5 * a - ph));
-        const x = cx + rr * 0.84 * Math.cos(a), y = cy + rr * 1.0 * Math.sin(a) - (r / 100) * 10 * Math.cos(a) ** 2;
+        const x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a);
         d += `${pen ? "L" : "M"} ${x.toFixed(1)} ${y.toFixed(1)} `;
         pen = true;
       }
@@ -143,10 +143,10 @@
         style: `--d:${(0.15 + i * 0.16).toFixed(2)}s;--o:${(0.35 + 0.5 * t).toFixed(2)}`,
       }, s);
     }
-    const R = 6 + (n + 1.6) * 8.6;
-    el("ellipse", { cx, cy, rx: R * 0.92, ry: R * 1.06, fill: "url(#haze)", class: "fade", style: "--d:2.4s" }, s);
-    el("ellipse", { cx, cy, rx: R * 0.86, ry: R, fill: "none", stroke: BLUE, "stroke-width": 5, opacity: 0.35, filter: "url(#glow)", class: "fade ring", style: "--d:2.4s" }, s);
-    el("ellipse", { cx, cy, rx: R * 0.86, ry: R, fill: "none", stroke: BLUE, "stroke-width": 1.6, class: "draw ring", pathLength: 1, style: "--d:2.3s" }, s);
+    const R = 5 + (n + 1.8) * 7.6;
+    el("circle", { cx, cy, r: R * 1.08, fill: "url(#haze)", class: "fade", style: "--d:2.4s" }, s);
+    el("circle", { cx, cy, r: R, fill: "none", stroke: BLUE, "stroke-width": 5, opacity: 0.35, filter: "url(#glow)", class: "fade ring", style: "--d:2.4s" }, s);
+    el("circle", { cx, cy, r: R, fill: "none", stroke: BLUE, "stroke-width": 1.6, class: "draw ring", pathLength: 1, style: "--d:2.3s" }, s);
     return s;
   }
 
@@ -178,6 +178,7 @@
     const t0 = performance.now();
     cancelAnimationFrame(runT);
     dot.style.opacity = 1;
+    dot.setAttribute("cx", -99);
     const step = (t) => {
       const k = Math.min(1, (t - t0) / 3200), e = 1 - Math.pow(1 - k, 2);
       const q = p.getPointAtLength(L * e);
@@ -187,13 +188,6 @@
     runT = requestAnimationFrame(step);
   }
 
-  // ---------------------------------------------------------------- reveal on first view
-  const show = () => { root.classList.add("in"); setTimeout(run, 400); };
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); show(); } }, { threshold: 0.3 });
-    io.observe(root);
-  } else show();
-
   // ---------------------------------------------------------------- hover / focus
   let active = -1;
   function activate(i) {
@@ -201,8 +195,8 @@
     active = i;
     root.classList.toggle("focus", i >= 0);
     cols.forEach((c, k) => c.classList.toggle("on", k === i));
-    if (i < 0) { write.classList.remove("on"); return; }
-    if (i === 2) run();
+    if (i < 0) { write.classList.remove("on"); cancelAnimationFrame(runT); waveSvg._dot.style.opacity = 0; return; }
+    if (i === 2) run(); else { cancelAnimationFrame(runT); waveSvg._dot.style.opacity = 0; }
     const s = D.sections[i] || {};
     const links = (s.links || []).map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join("");
     write.innerHTML = (s.text ? s.text.split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("") : "") + (links ? `<div class="links">${links}</div>` : "");
