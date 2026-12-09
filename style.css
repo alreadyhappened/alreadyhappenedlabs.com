@@ -85,6 +85,7 @@ body {
   transition: opacity 1.2s ease 0.3s, transform 1.2s ease 0.3s;
 }
 .ethos-row.seen blockquote { opacity: 1; transform: none; }
+.ethos blockquote + blockquote { margin-top: 2.6rem; transition-delay: 0.9s; }
 .ethos blockquote p { margin: 0; font-size: 1rem; line-height: 1.6; font-style: italic; color: #444; }
 .ethos blockquote p::before { content: "“"; }
 .ethos blockquote p::after { content: "”"; }
