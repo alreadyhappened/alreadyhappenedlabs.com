@@ -62,7 +62,7 @@ body {
   display: flex; flex-wrap: wrap; align-items: center;
   justify-content: space-between; gap: 0.5rem 2rem; padding-top: 1rem; padding-bottom: 0.4rem;
 }
-.brand span { white-space: nowrap; }
+.brand span { white-space: nowrap; font-family: "Archivo", var(--mono); font-weight: 500; letter-spacing: 0.08em; }
 @media (max-width: 800px) {
   .site-header .brand { font-size: 0.9rem; gap: 0.6rem; }
   .brand img { height: 42px !important; }
@@ -70,7 +70,7 @@ body {
 .brand {
   display: flex; align-items: center; gap: 1.4rem;
   text-decoration: none; color: var(--ink);
-  font-family: var(--mono); font-size: clamp(1.2rem, 2.3vw, 2.15rem); font-weight: 600;
+  font-family: var(--mono); font-size: clamp(1.1rem, 2vw, 1.95rem); font-weight: 600;
   letter-spacing: 0.06em; text-transform: uppercase;
 }
 .brand img { display: block; height: clamp(54px, 7vw, 100px); width: auto; mix-blend-mode: multiply; filter: contrast(1.08); }

@@ -211,7 +211,7 @@ def build_sections(sections, ctx, numbered):
 
 NAV = """<header class="site-header">
   <div class="header-row wrap">
-    <a class="brand" href="../index.html"><span>Already Happened Labs</span><img src="../assets/logo.png" alt="" width="60" height="34"></a>
+    <a class="brand" href="../index.html"><span>Already Happened Labs</span><img src="../assets/logo.svg" alt="" width="60" height="34"></a>
     <nav class="site-nav" aria-label="Main">
     <a href="../index.html">Home</a>
     <a href="../papers.html" aria-current="page">Working papers</a>
@@ -236,6 +236,9 @@ def web_page(title, authors, lead_html, body, slug, psyarxiv):
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="512x512" href="../assets/favicon.png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500&display=swap">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../assets/paper-web.css">
 </head>
