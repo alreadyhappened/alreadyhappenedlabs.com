@@ -36,58 +36,61 @@
   }
 
   // ---------------------------------------------------------------- 2. patterns entering minds
+  // The same pattern enters two different minds. Human: split by a line (unconscious below,
+  // conscious above). Digital: a pixel frame, where the pattern arrives and is rendered in pixels.
+  const wavePattern = (cx, y, w) => {
+    let d = "";
+    for (let k = 0; k <= 48; k++) {
+      const x = cx - w / 2 + (w * k) / 48;
+      d += `${k ? "L" : "M"} ${x.toFixed(1)} ${(y - 6 * Math.sin((k / 48) * Math.PI * 4)).toFixed(1)} `;
+    }
+    return d;
+  };
   function ingress() {
     const s = svgBox();
     const defs = el("defs", {}, s);
-    // the edge of the space of patterns: the big circle, reaching in from the left
-    const R = 330, CX = -262, CY = 160;
-    const view = el("clipPath", { id: "view-2" }, defs);
-    el("rect", { x: 0, y: 0, width: 400, height: 320 }, view);
-    el("circle", { cx: CX, cy: CY, r: R, fill: "none", stroke: BLUE, "stroke-width": 1.4, class: "draw", pathLength: 1, "clip-path": "url(#view-2)" }, s);
 
-    // two minds: human (round) and digital (square), each split by a line
-    const minds = [
-      { kind: "human", x: 300, y: 100, r: 36 },
-      { kind: "digital", x: 300, y: 222, r: 34 },
-    ];
-    minds.forEach((m, mi) => {
-      const shape = (attrs) =>
-        m.kind === "human"
-          ? el("circle", { cx: m.x, cy: m.y, r: m.r, ...attrs })
-          : el("rect", { x: m.x - m.r, y: m.y - m.r, width: m.r * 2, height: m.r * 2, rx: 6, ...attrs });
+    // human mind
+    const hx = 200, hy = 80, hr = 68;
+    s.dataset.parts = "human digital";
+    const hClip = el("clipPath", { id: "h-in" }, defs);
+    el("circle", { cx: hx, cy: hy, r: hr - 1 }, hClip);
+    const hLow = el("clipPath", { id: "h-low" }, defs);
+    el("rect", { x: hx - hr, y: hy, width: hr * 2, height: hr }, hLow);
+    const hg = el("g", { class: "part", "data-part": "human" }, s);
+    // the pattern drifts down from above and sinks below the line
+    el("path", { d: wavePattern(hx, hy - 110, 52), fill: "none", stroke: PURPLE, "stroke-width": 1.6, "stroke-linecap": "round", class: "detail h-fall" }, hg);
+    const inside = el("g", { "clip-path": "url(#h-in)", class: "detail" }, hg);
+    const low = el("g", { "clip-path": "url(#h-low)" }, inside);
+    el("rect", { x: hx - hr, y: hy, width: hr * 2, height: hr, fill: PURPLE, "fill-opacity": 0.06, class: "fade", style: "--d:1.4s" }, low);
+    for (let k = 0; k < 4; k++) {
+      el("path", { d: wavePattern(hx, hy + 14 + k * 12, 150), fill: "none", stroke: PURPLE, "stroke-width": 0.9, opacity: 0.45, class: "swirl", style: `--d:${(k * 0.5).toFixed(1)}s` }, low);
+    }
+    // a little of it surfaces above the line
+    el("path", { d: wavePattern(hx, hy - 22, 22), fill: "none", stroke: BLUE, "stroke-width": 1.4, "stroke-linecap": "round", class: "h-rise" }, inside);
+    el("circle", { cx: hx, cy: hy, r: hr, fill: "none", stroke: "#333", "stroke-width": 1.4, class: "draw", pathLength: 1 }, hg);
+    el("line", { x1: hx - hr, x2: hx + hr, y1: hy, y2: hy, stroke: "#9a9a9a", "stroke-width": 1, class: "draw", pathLength: 1, style: "--d:0.4s" }, hg);
 
-      // lines stream out of the big circle into the lower half of each mind
-      for (let k = 0; k < 22; k++) {
-        const a = (-0.42 + (mi ? 0.06 : -0.06)) + (mi ? 0.42 : 0) + rnd() * 0.36;   // angle on the big circle
-        const sx = CX + R * Math.cos(a), sy = CY + R * Math.sin(a);
-        const ex = m.x - m.r * (0.2 + rnd() * 0.5), ey = m.y + m.r * (0.15 + rnd() * 0.6);
-        const c1x = sx + 40 + rnd() * 50, c1y = sy + (rnd() - 0.5) * 70;
-        const c2x = ex - 60 - rnd() * 40, c2y = ey + (rnd() - 0.2) * 60;
-        const d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
-        el("path", { d, class: "draw detail", fill: "none", stroke: PURPLE, "stroke-width": 0.7, opacity: 0.22, pathLength: 1, style: `--d:${(0.3 + rnd() * 0.6).toFixed(2)}s` }, s);
-        el("path", { d, class: "stream", stroke: PURPLE, style: `--d:${(rnd() * 4.5).toFixed(2)}s;--o:${(0.45 + rnd() * 0.45).toFixed(2)}` }, s);
-      }
-
-      // lower half: unconscious, full of moving pattern
-      const clip = el("clipPath", { id: `low-${mi}` }, defs);
-      el("rect", { x: m.x - m.r - 2, y: m.y, width: m.r * 2 + 4, height: m.r + 2 }, clip);
-      const inner = el("clipPath", { id: `in-${mi}` }, defs);
-      inner.appendChild(shape({}));
-      const g = el("g", { "clip-path": `url(#in-${mi})`, class: "detail" }, s);
-      const low = el("g", { "clip-path": `url(#low-${mi})` }, g);
-      el("rect", { x: m.x - m.r, y: m.y, width: m.r * 2, height: m.r, fill: PURPLE, opacity: 0.07 }, low);
-      for (let k = 0; k < 7; k++) {
-        const y = m.y + 5 + k * (m.r / 7);
-        let d = `M ${m.x - m.r - 20} ${y}`;
-        for (let x = m.x - m.r - 20; x <= m.x + m.r + 20; x += 6) d += ` L ${x} ${(y + Math.sin(x / 7 + k) * 2.2).toFixed(1)}`;
-        el("path", { d, class: "swirl", stroke: PURPLE, style: `--d:${(k * 0.4).toFixed(1)}s` }, low);
-      }
-      // upper half: conscious, clear, one thing surfacing
-      el("circle", { cx: m.x, cy: m.y - m.r * 0.42, r: 3.2, fill: BLUE, class: "surface", style: `--d:${mi * 1.6}s` }, g);
-
-      s.appendChild(shape({ fill: "none", stroke: "#333", "stroke-width": 1.4, class: "draw", pathLength: 1, style: `--d:${0.4 + mi * 0.3}s` }));
-      el("line", { x1: m.x - m.r, x2: m.x + m.r, y1: m.y, y2: m.y, stroke: "#9a9a9a", "stroke-width": 1, "stroke-dasharray": "3 3", class: "fade detail", style: `--d:${0.9 + mi * 0.3}s` }, s);
-    });
+    // digital mind
+    const dx = 200, dy = 248, dh = 56;
+    const dg = el("g", { class: "part", "data-part": "digital" }, s);
+    // the same pattern drifts in
+    el("path", { d: wavePattern(dx, dy - 92, 52), fill: "none", stroke: PURPLE, "stroke-width": 1.6, "stroke-linecap": "round", class: "detail d-fall" }, dg);
+    // a grid of pixels inside
+    const grid = el("g", { class: "detail fade", style: "--d:0.3s" }, dg);
+    for (let gx = dx - dh + 10; gx < dx + dh; gx += 10)
+      for (let gy = dy - dh + 10; gy < dy + dh; gy += 10)
+        el("rect", { x: gx - 0.6, y: gy - 0.6, width: 1.2, height: 1.2, fill: "#9a9a9a" }, grid);
+    // the pattern, rendered in pixels
+    const px = el("g", { class: "detail d-pixels" }, dg);
+    for (let k = 0; k < 9; k++) {
+      const x = dx - 40 + k * 10, y = dy - Math.round((8 * Math.sin((k / 8) * Math.PI * 4)) / 10) * 10;
+      el("rect", { x: x - 4, y: y - 4, width: 8, height: 8, fill: PURPLE, opacity: 0.75, class: "pix", style: `--d:${(1.6 + k * 0.08).toFixed(2)}s` }, px);
+    }
+    el("rect", { x: dx - dh, y: dy - dh, width: dh * 2, height: dh * 2, fill: "none", stroke: "#333", "stroke-width": 1.4, class: "draw", pathLength: 1 }, dg);
+    // corner pixels: a selection frame
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) =>
+      el("rect", { x: dx + a * dh - 3, y: dy + b * dh - 3, width: 6, height: 6, fill: "#fff", stroke: "#333", "stroke-width": 1.2 }, dg));
     return s;
   }
 
@@ -198,10 +201,25 @@
     if (i < 0) { write.classList.remove("on"); cancelAnimationFrame(runT); waveSvg._dot.style.opacity = 0; return; }
     if (i === 2) run(); else { cancelAnimationFrame(runT); waveSvg._dot.style.opacity = 0; }
     const s = D.sections[i] || {};
-    const links = (s.links || []).map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join("");
-    write.innerHTML = (s.text ? s.text.split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("") : "") + (links ? `<div class="links">${links}</div>` : "");
+    const block = (x) => {
+      const links = (x.links || []).map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join("");
+      const body = (x.text ? x.text.split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("") : "") + (links ? `<div class="links">${links}</div>` : "");
+      return body;
+    };
+    const parts = cols[i].querySelector("svg").dataset.parts;
+    let any = false;
+    if (parts) {
+      write.innerHTML = parts.split(" ").map((k) => {
+        const b = block(s[k] || {});
+        if (b) any = true;
+        return `<div class="part" data-part="${k}">${b}</div>`;
+      }).join("");
+    } else {
+      write.innerHTML = block(s);
+      any = !!write.innerHTML;
+    }
     place(i);
-    write.classList.toggle("on", !!(s.text || links));
+    write.classList.toggle("on", any);
   }
   function place(i) {
     const phone = window.matchMedia("(max-width: 800px)").matches;
@@ -212,7 +230,21 @@
     const right = i < cols.length - 1;
     const x = right ? r.right - m.left : r.left - m.left - write.offsetWidth;
     write.style.left = x + "px";
-    write.style.top = (r.top - m.top + r.height / 2 - write.offsetHeight / 2) + "px";
+    const parts = write.querySelectorAll(".part");
+    if (parts.length) {
+      // each write-up sits level with its own drawing
+      write.style.top = (r.top - m.top) + "px";
+      write.style.height = r.height + "px";
+      parts.forEach((p) => {
+        const g = c.querySelector(`g[data-part="${p.dataset.part}"]`).getBoundingClientRect();
+        // the first sits above its drawing's middle, the second below, so they never meet
+        const mid = g.top + g.height / 2 - r.top;
+        p.style.top = (p.dataset.part === parts[0].dataset.part ? mid - p.offsetHeight + 12 : mid - 12) + "px";
+      });
+    } else {
+      write.style.height = "";
+      write.style.top = (r.top - m.top + r.height / 2 - write.offsetHeight / 2) + "px";
+    }
   }
 
   const fine = window.matchMedia("(hover: hover)").matches;

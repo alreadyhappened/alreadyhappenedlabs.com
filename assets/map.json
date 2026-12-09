@@ -1,7 +1,10 @@
 {
   "sections": [
     { "text": "", "links": [] },
-    { "text": "", "links": [] },
+    {
+      "human": { "text": "", "links": [] },
+      "digital": { "text": "", "links": [] }
+    },
     { "text": "", "links": [] },
     { "text": "", "links": [] }
   ]
