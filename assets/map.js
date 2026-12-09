@@ -24,8 +24,8 @@
     const s = svgBox();
     const C = [
       { cx: 200, cy: 160, r: 140, stroke: BLUE, label: "Cognition", ly: 44, fill: BLUE },
-      { cx: 200, cy: 206, r: 94, stroke: "#333", label: "Physical things", ly: 136, fill: "#333" },
-      { cx: 200, cy: 248, r: 52, stroke: "#9a9a9a", label: "Living things", ly: 253, fill: "#9a9a9a" },
+      { cx: 200, cy: 184, r: 94, stroke: "#333", label: "Physical things", ly: 120, fill: "#333" },
+      { cx: 200, cy: 208, r: 52, stroke: "#9a9a9a", label: "Living things", ly: 213, fill: "#9a9a9a" },
     ];
     C.forEach((c, i) => {
       el("circle", { cx: c.cx, cy: c.cy, r: c.r, fill: "none", stroke: c.stroke, "stroke-width": 1.4, class: "draw", style: `--len:${(2 * Math.PI * c.r).toFixed(0)};--d:${i * 0.35}s`, pathLength: 1 }, s);
@@ -95,9 +95,8 @@
   function settling() {
     const s = svgBox();
     const x0 = 40, x1 = 360, y0 = 160;
-    el("line", { x1: x0, x2: x1 + 16, y1: y0, y2: y0, stroke: "#9a9a9a", "stroke-width": 1, "stroke-dasharray": "3 4", class: "fade detail" }, s);
-    el("line", { x1: x0, x2: x1, y1: y0, y2: y0, stroke: BLUE, "stroke-width": 1.4, class: "hold" }, s);
-    el("line", { x1: x0, x2: x0, y1: 60, y2: 262, stroke: "#333", "stroke-width": 1.2, class: "fade detail" }, s);
+    el("line", { x1: x0, x2: x1 + 16, y1: y0, y2: y0, stroke: "#9a9a9a", "stroke-width": 1, "stroke-dasharray": "3 4", class: "fade" }, s);
+    el("line", { x1: x0, x2: x0, y1: 60, y2: 262, stroke: "#333", "stroke-width": 1.2, class: "fade" }, s);
     let d = "";
     for (let x = x0; x <= x1; x += 1.5) {
       const t = (x - x0) / (x1 - x0);
