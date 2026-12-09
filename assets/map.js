@@ -29,7 +29,7 @@
     ];
     C.forEach((c, i) => {
       el("circle", { cx: c.cx, cy: c.cy, r: c.r, fill: "none", stroke: c.stroke, "stroke-width": 1.4, class: "draw", style: `--len:${(2 * Math.PI * c.r).toFixed(0)};--d:${i * 0.35}s`, pathLength: 1 }, s);
-      const t = el("text", { x: 200, y: c.ly, "text-anchor": "middle", fill: c.fill, class: "lbl fade", style: `--d:${0.6 + i * 0.35}s` }, s);
+      const t = el("text", { x: 200, y: c.ly, "text-anchor": "middle", fill: c.fill, class: "lbl fade detail", style: `--d:${0.6 + i * 0.35}s` }, s);
       t.textContent = c.label;
     });
     return s;
@@ -64,7 +64,7 @@
         const c1x = sx + 40 + rnd() * 50, c1y = sy + (rnd() - 0.5) * 70;
         const c2x = ex - 60 - rnd() * 40, c2y = ey + (rnd() - 0.2) * 60;
         const d = `M ${sx.toFixed(1)} ${sy.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
-        el("path", { d, class: "draw", fill: "none", stroke: PURPLE, "stroke-width": 0.7, opacity: 0.22, pathLength: 1, style: `--d:${(0.3 + rnd() * 0.6).toFixed(2)}s` }, s);
+        el("path", { d, class: "draw detail", fill: "none", stroke: PURPLE, "stroke-width": 0.7, opacity: 0.22, pathLength: 1, style: `--d:${(0.3 + rnd() * 0.6).toFixed(2)}s` }, s);
         el("path", { d, class: "stream", stroke: PURPLE, style: `--d:${(rnd() * 4.5).toFixed(2)}s;--o:${(0.45 + rnd() * 0.45).toFixed(2)}` }, s);
       }
 
@@ -73,7 +73,7 @@
       el("rect", { x: m.x - m.r - 2, y: m.y, width: m.r * 2 + 4, height: m.r + 2 }, clip);
       const inner = el("clipPath", { id: `in-${mi}` }, defs);
       inner.appendChild(shape({}));
-      const g = el("g", { "clip-path": `url(#in-${mi})` }, s);
+      const g = el("g", { "clip-path": `url(#in-${mi})`, class: "detail" }, s);
       const low = el("g", { "clip-path": `url(#low-${mi})` }, g);
       el("rect", { x: m.x - m.r, y: m.y, width: m.r * 2, height: m.r, fill: PURPLE, opacity: 0.07 }, low);
       for (let k = 0; k < 7; k++) {
@@ -86,7 +86,7 @@
       el("circle", { cx: m.x, cy: m.y - m.r * 0.42, r: 3.2, fill: BLUE, class: "surface", style: `--d:${mi * 1.6}s` }, g);
 
       s.appendChild(shape({ fill: "none", stroke: "#333", "stroke-width": 1.4, class: "draw", pathLength: 1, style: `--d:${0.4 + mi * 0.3}s` }));
-      el("line", { x1: m.x - m.r, x2: m.x + m.r, y1: m.y, y2: m.y, stroke: "#9a9a9a", "stroke-width": 1, "stroke-dasharray": "3 3", class: "fade", style: `--d:${0.9 + mi * 0.3}s` }, s);
+      el("line", { x1: m.x - m.r, x2: m.x + m.r, y1: m.y, y2: m.y, stroke: "#9a9a9a", "stroke-width": 1, "stroke-dasharray": "3 3", class: "fade detail", style: `--d:${0.9 + mi * 0.3}s` }, s);
     });
     return s;
   }
@@ -95,15 +95,16 @@
   function settling() {
     const s = svgBox();
     const x0 = 40, x1 = 360, y0 = 160;
-    el("line", { x1: x0, x2: x1 + 16, y1: y0, y2: y0, stroke: "#9a9a9a", "stroke-width": 1, "stroke-dasharray": "3 4", class: "fade" }, s);
-    el("line", { x1: x0, x2: x0, y1: 60, y2: 262, stroke: "#333", "stroke-width": 1.2, class: "fade" }, s);
+    el("line", { x1: x0, x2: x1 + 16, y1: y0, y2: y0, stroke: "#9a9a9a", "stroke-width": 1, "stroke-dasharray": "3 4", class: "fade detail" }, s);
+    el("line", { x1: x0, x2: x1, y1: y0, y2: y0, stroke: BLUE, "stroke-width": 1.4, class: "hold" }, s);
+    el("line", { x1: x0, x2: x0, y1: 60, y2: 262, stroke: "#333", "stroke-width": 1.2, class: "fade detail" }, s);
     let d = "";
     for (let x = x0; x <= x1; x += 1.5) {
       const t = (x - x0) / (x1 - x0);
       const y = y0 - 96 * Math.exp(-4.2 * t) * Math.cos(t * Math.PI * 2 * 5.4);
       d += `${x === x0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)} `;
     }
-    const wave = el("path", { d, fill: "none", stroke: BLUE, "stroke-width": 1.8, "stroke-linejoin": "round", class: "draw slow", pathLength: 1 }, s);
+    const wave = el("path", { d, fill: "none", stroke: BLUE, "stroke-width": 1.8, "stroke-linejoin": "round", class: "draw slow detail", pathLength: 1 }, s);
     el("circle", { cx: x1, cy: y0, r: 5, fill: "#fff", stroke: BLUE, "stroke-width": 1.4, class: "fade", style: "--d:2.4s" }, s);
     const dot = el("circle", { r: 4, fill: BLUE, class: "runner" }, s);
     s._wave = wave; s._dot = dot;
@@ -139,13 +140,13 @@
       }
       const t = i / n;
       el("path", {
-        d, fill: "none", stroke: t > 0.6 ? BLUE : "#555", "stroke-width": 1, class: "ridge",
+        d, fill: "none", stroke: t > 0.6 ? BLUE : "#555", "stroke-width": 1, class: "ridge detail",
         style: `--d:${(0.15 + i * 0.16).toFixed(2)}s;--o:${(0.35 + 0.5 * t).toFixed(2)}`,
       }, s);
     }
     const R = 5 + (n + 1.8) * 7.6;
-    el("circle", { cx, cy, r: R * 1.08, fill: "url(#haze)", class: "fade", style: "--d:2.4s" }, s);
-    el("circle", { cx, cy, r: R, fill: "none", stroke: BLUE, "stroke-width": 5, opacity: 0.35, filter: "url(#glow)", class: "fade ring", style: "--d:2.4s" }, s);
+    el("circle", { cx, cy, r: R * 1.08, fill: "url(#haze)", class: "fade detail", style: "--d:2.4s" }, s);
+    el("circle", { cx, cy, r: R, fill: "none", stroke: BLUE, "stroke-width": 5, opacity: 0.35, filter: "url(#glow)", class: "fade ring detail", style: "--d:2.4s" }, s);
     el("circle", { cx, cy, r: R, fill: "none", stroke: BLUE, "stroke-width": 1.6, class: "draw ring", pathLength: 1, style: "--d:2.3s" }, s);
     return s;
   }

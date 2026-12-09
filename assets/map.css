@@ -3,14 +3,19 @@
 .map { position: relative; margin: 2rem 0 7rem; }
 
 /* a canvas: four drawings, left to right, up, down, up, down */
-.map-stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 7% 0; }
+.map-stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 16% 0; }
 .map-col { outline: none; transition: opacity 0.6s ease; cursor: default; }
-.map-col:nth-child(odd) { transform: translateY(-28%); }
-.map-col:nth-child(even) { transform: translateY(28%); }
-.map-col svg { display: block; width: 100%; height: auto; overflow: visible; }
+.map-col:nth-child(odd) { transform: translateY(-62%); }
+.map-col:nth-child(even) { transform: translateY(62%); }
+.map-col svg { display: block; width: 62%; margin: 0 auto; height: auto; overflow: visible; }
 .map.focus .map-col:not(.on) { opacity: 0.08; }
 
 .map .lbl { font-family: var(--mono); font-size: 12px; }
+
+/* held as a bare shape; hovering fills in the detail and plays it */
+.map .detail { visibility: hidden; }
+.map-col.on .detail { visibility: visible; }
+.map-col.on .hold { visibility: hidden; }
 
 /* still until hovered; hovering plays the drawing */
 .map .draw { stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -60,12 +65,13 @@
   .map { margin: 1rem -1.5rem 4rem; }
   .map-stage {
     display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-    padding: 16vw 10vw; gap: 4vw;
+    padding: 24vw 10vw; gap: 4vw;
   }
   .map-stage::-webkit-scrollbar { display: none; }
   .map-col { flex: 0 0 80vw; scroll-snap-align: center; }
-  .map-col:nth-child(odd) { transform: translateY(-12%); }
-  .map-col:nth-child(even) { transform: translateY(12%); }
+  .map-col:nth-child(odd) { transform: translateY(-22%); }
+  .map-col:nth-child(even) { transform: translateY(22%); }
+  .map-col svg { width: 78%; }
   .map-write { position: static; width: auto; padding: 0 1.5rem; display: none; }
   .map-write.on { display: block; }
 }
