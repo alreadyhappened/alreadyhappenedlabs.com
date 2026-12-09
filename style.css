@@ -76,8 +76,10 @@ body {
   display: grid; grid-template-columns: minmax(0, 38rem) minmax(0, 22rem);
   gap: 6rem; align-items: start; margin: 0 0 4.5rem;
 }
-.ethos-row.break { margin-top: 9rem; }
 .ethos-row > p { margin: 0; font-size: 1.45rem; line-height: 1.55; }
+.ethos-row > p a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.ethos-row > p a:hover { color: var(--hover); }
+.ethos cite i { font-style: italic; text-transform: none; letter-spacing: 0.02em; }
 .ethos blockquote {
   margin: 0.4rem 0 0; padding: 0; opacity: 0; transform: translateY(12px);
   transition: opacity 1.2s ease 0.3s, transform 1.2s ease 0.3s;
@@ -93,7 +95,6 @@ body {
 @media (max-width: 900px) {
   .ethos { padding: 3rem 1.5rem 5rem; }
   .ethos-row { grid-template-columns: 1fr; gap: 1.8rem; margin-bottom: 3.5rem; }
-  .ethos-row.break { margin-top: 5rem; }
   .ethos-row > p { font-size: 1.25rem; }
   .ethos blockquote { padding-left: 1.5rem; }
 }
