@@ -1,13 +1,13 @@
 /* Front-page map */
 
-.map { position: relative; margin: 2rem 0 7rem; }
+.map { position: relative; margin: 3.5rem 0 6rem; --h: clamp(150px, 13vw, 220px); }
 
-/* a canvas: four drawings, left to right, up, down, up, down */
-.map-stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 16% 0; }
-.map-col { outline: none; transition: opacity 0.6s ease; cursor: default; }
-.map-col:nth-child(odd) { transform: translateY(-62%); }
-.map-col:nth-child(even) { transform: translateY(62%); }
-.map-col svg { display: block; width: 62%; margin: 0 auto; height: auto; overflow: visible; }
+/* a canvas: four drawings of one height, edge to edge, up, down, up, down */
+.map-stage { display: flex; justify-content: space-between; align-items: center; padding: calc(var(--h) * 0.5) 0; }
+.map-col { flex: none; outline: none; transition: opacity 0.6s ease; cursor: default; }
+.map-col:nth-child(odd) { transform: translateY(calc(var(--h) * -0.5)); }
+.map-col:nth-child(even) { transform: translateY(calc(var(--h) * 0.5)); }
+.map-col svg { display: block; height: var(--h); width: auto; overflow: visible; }
 .map.focus .map-col:not(.on) { opacity: 0.08; }
 
 .map .lbl { font-family: var(--mono); font-size: 12px; }
@@ -77,16 +77,16 @@
 
 /* phones: the drawings run sideways, up and down, one at a time; tap to play and read */
 @media (max-width: 800px) {
-  .map { margin: 1rem -1.5rem 4rem; }
+  .map { margin: 2rem -1.5rem 4rem; --h: 50vw; }
   .map-stage {
-    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-    padding: 24vw 10vw; gap: 4vw;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    justify-content: flex-start; padding: calc(var(--h) * 0.3) 10vw; gap: 4vw;
   }
   .map-stage::-webkit-scrollbar { display: none; }
   .map-col { flex: 0 0 80vw; scroll-snap-align: center; }
-  .map-col:nth-child(odd) { transform: translateY(-22%); }
-  .map-col:nth-child(even) { transform: translateY(22%); }
-  .map-col svg { width: 78%; }
+  .map-col:nth-child(odd) { transform: translateY(calc(var(--h) * -0.25)); }
+  .map-col:nth-child(even) { transform: translateY(calc(var(--h) * 0.25)); }
+  .map-col svg { margin: 0 auto; max-width: 100%; }
   .map-write { position: static; width: auto; padding: 0 1.5rem; display: none; height: auto !important; }
   .map-write .part { position: static; padding: 0 0 1rem; }
   .map-write.on { display: block; }

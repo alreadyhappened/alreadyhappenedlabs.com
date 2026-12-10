@@ -99,7 +99,7 @@
     const s = svgBox();
     const x0 = 40, x1 = 360, y0 = 160;
     el("line", { x1: x0, x2: x1 + 16, y1: y0, y2: y0, stroke: "#9a9a9a", "stroke-width": 1, "stroke-dasharray": "3 4", class: "fade" }, s);
-    el("line", { x1: x0, x2: x0, y1: 60, y2: 262, stroke: "#333", "stroke-width": 1.2, class: "fade" }, s);
+    el("line", { x1: x0, x2: x0, y1: 60, y2: 262, stroke: "#333", "stroke-width": 1.4, class: "fade" }, s);
     let d = "";
     for (let x = x0; x <= x1; x += 1.5) {
       const t = (x - x0) / (x1 - x0);
@@ -149,12 +149,16 @@
     const R = 5 + (n + 1.8) * 7.6;
     el("circle", { cx, cy, r: R * 1.08, fill: "url(#haze)", class: "fade detail", style: "--d:2.4s" }, s);
     el("circle", { cx, cy, r: R, fill: "none", stroke: BLUE, "stroke-width": 5, opacity: 0.35, filter: "url(#glow)", class: "fade ring detail", style: "--d:2.4s" }, s);
-    el("circle", { cx, cy, r: R, fill: "none", stroke: BLUE, "stroke-width": 1.6, class: "draw ring", pathLength: 1, style: "--d:2.3s" }, s);
+    el("circle", { cx, cy, r: R, fill: "none", stroke: BLUE, "stroke-width": 1.4, class: "draw ring", pathLength: 1, style: "--d:2.3s" }, s);
     return s;
   }
 
   // ---------------------------------------------------------------- build
   const visuals = [circles, ingress, settling, fingerprint];
+  // each drawing is cropped to its own shape so all four share one height,
+  // and its lines are re-weighted so they all read the same on screen
+  const CROP = [[56, 16, 288, 288], [128, 8, 144, 303], [36, 56, 344, 210], [78, 38, 244, 244]];
+  const REF = 260;
   const stage = document.createElement("div");
   stage.className = "map-stage";
   const cols = visuals.map((make, i) => {
@@ -162,7 +166,12 @@
     c.className = "map-col";
     c.dataset.i = i;
     c.tabIndex = 0;
-    c.appendChild(make());
+    const svg = make();
+    const [x, y, w, h] = CROP[i];
+    svg.setAttribute("viewBox", `${x} ${y} ${w} ${h}`);
+    svg.style.aspectRatio = `${w} / ${h}`;
+    svg.querySelectorAll("[stroke-width]").forEach((n) => n.setAttribute("stroke-width", (parseFloat(n.getAttribute("stroke-width")) * h / REF).toFixed(2)));
+    c.appendChild(svg);
     stage.appendChild(c);
     return c;
   });

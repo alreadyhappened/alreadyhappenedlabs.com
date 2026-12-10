@@ -37,26 +37,35 @@ body {
 .site-nav a:hover,
 .site-nav a:focus-visible,
 .site-nav a[aria-current="page"] { color: var(--hover); }
+/* phones: the five links sit in a tidy grid of three across */
+@media (max-width: 800px) {
+  .site-nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0.7rem 1rem; width: 100%; }
+  .site-nav a { letter-spacing: 0.07em; white-space: nowrap; }
+}
+@media (max-width: 380px) {
+  .site-nav { column-gap: 0.8rem; }
+  .site-nav a { font-size: 0.72rem; letter-spacing: 0.05em; }
+}
 
 /* ---------- home ---------- */
 
 .hero {
-  display: grid; grid-template-columns: 1.1fr 1.6fr; gap: 1rem;
-  align-items: center; padding: 3rem 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 3rem;
+  align-items: center; padding: 0.5rem 0 3rem;
 }
 .hero h1 {
-  font-weight: 400; font-size: clamp(2rem, 3vw, 2.9rem); line-height: 1.12;
+  font-weight: 400; font-size: clamp(2.1rem, 3.3vw, 3.2rem); line-height: 1.12;
   letter-spacing: -0.01em; margin: 0;
 }
-.hero video { display: block; width: 70%; height: auto; margin-left: auto; }
+.hero video { display: block; width: 100%; height: auto; }
 .hero { border-bottom: 1px solid var(--ink); }
 /* home: the name and the line under it are one block */
 .home-header .header-row { justify-content: flex-end; }
-.hero-text .brand { margin-bottom: 1.6rem; gap: 1.4rem; font-size: clamp(1.1rem, 2vw, 1.95rem); }
-.hero-text .brand img { height: clamp(54px, 7vw, 100px); }
+.hero-text .brand { margin-bottom: 1.3rem; gap: 1rem; font-size: clamp(1rem, 1.3vw, 1.25rem); }
+.hero-text .brand img { height: clamp(42px, 4.2vw, 60px); }
 
 @media (max-width: 800px) {
-  .hero { grid-template-columns: 1fr; padding: 3rem 0; }
+  .hero { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem 0 2.5rem; }
   .hero video { width: 100%; }
 }
 
