@@ -3,7 +3,7 @@ Run before committing: python3 stamp.py"""
 import hashlib, pathlib, re
 
 root = pathlib.Path(__file__).parent
-pages = list(root.glob("*.html")) + list(root.glob("papers/*.html"))
+pages = list(root.glob("*.html")) + list(root.glob("papers/*.html")) + list(root.glob("blog/*.html"))
 pat = re.compile(r'((?:href|src)=")([^"?#]+\.(?:css|js|mp4))(?:\?v=[0-9a-f]+)?(")')
 
 for page in pages:
