@@ -69,6 +69,21 @@ body {
   .hero video { width: 100%; }
 }
 
+/* home, for now: a holding page with the name and line in the middle */
+.holding-page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.holding { flex: 1; display: flex; align-items: center; justify-content: center; padding-bottom: 4rem; }
+.holding-mark { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.holding .brand { margin: 0; gap: 0.9rem; font-size: clamp(0.95rem, 1.1vw, 1.1rem); }
+.holding .brand img { height: clamp(40px, 3.6vw, 52px); }
+.holding h1 {
+  margin: 1.5rem 0 0; font-weight: 400; font-size: clamp(1.45rem, 2.3vw, 2.1rem);
+  line-height: 1.2; letter-spacing: -0.005em; max-width: 22em;
+}
+.holding-place {
+  margin: 1.6rem 0 0; font-family: var(--mono); font-size: 0.75rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--hover);
+}
+
 /* ---------- brand (logo + name, top left) ---------- */
 
 .header-row {
