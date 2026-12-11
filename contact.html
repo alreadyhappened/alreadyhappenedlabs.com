@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500&display=swap">
-  <link rel="stylesheet" href="style.css?v=c74e2ec5">
+  <link rel="stylesheet" href="style.css?v=476c79ba">
 </head>
 <body>
 
@@ -28,7 +28,20 @@
 </header>
 
 <main class="wrap">
+<form class="contact" id="contact" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+  <input type="hidden" name="subject" value="Message from alreadyhappenedlabs.com">
+  <input type="hidden" name="from_name" value="alreadyhappenedlabs.com">
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <textarea name="message" aria-label="Message" placeholder="Write whatever you like." required></textarea>
+  <div class="contact-row">
+    <button type="submit">Send</button>
+    <p class="contact-status" role="status" aria-live="polite"></p>
+  </div>
+</form>
 </main>
+
+<script src="assets/contact.js?v=cb235f39"></script>
 
 </body>
 </html>
