@@ -287,8 +287,18 @@ def print_page(title, authors, lead_html, body):
 </html>
 """
 
+def find_chrome():
+    """Chrome on a Mac, or Chromium/Chrome on Linux (set CHROME=/path to override)."""
+    import os
+    for c in [os.environ.get("CHROME"), CHROME, "/opt/pw-browsers/chromium",
+              shutil.which("google-chrome"), shutil.which("chromium"), shutil.which("chromium-browser")]:
+        if c and Path(c).exists():
+            return c
+    sys.exit("Chrome not found: set CHROME=/path/to/chrome")
+
 def make_pdf(html_path, pdf_path):
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+    chrome = find_chrome()
+    subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
                     "--virtual-time-budget=5000", f"--print-to-pdf={pdf_path}", html_path.as_uri()],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
