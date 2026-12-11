@@ -52,6 +52,7 @@ strong { font-weight: 700; }
 figure { margin: 13pt 0; text-align: center; break-inside: avoid; }
 figure img { max-width: 82%; max-height: 3.6in; }
 figure.lead img { max-width: 62%; }
+figure.wide img { max-width: 100%; }
 figcaption { font-size: 10.95pt; line-height: 13.6pt; margin-top: 8pt; text-align: justify; text-align-last: center; padding: 0 2em; }
 
 /* ---- abstract ---- */
@@ -92,6 +93,9 @@ table { border-collapse: collapse; margin: 10pt auto; font-size: 10pt; break-ins
 th, td { padding: 2pt 8pt; text-align: left; }
 thead th { border-top: 0.8pt solid #000; border-bottom: 0.5pt solid #000; }
 tbody tr:last-child td { border-bottom: 0.8pt solid #000; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+figure.table figcaption { margin: 0 0 6pt; }
+figure.table table { margin: 0 auto; }
 
 /* ---- references ---- */
 section.references h2 { margin-top: 23pt; }

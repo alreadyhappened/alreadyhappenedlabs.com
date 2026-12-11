@@ -125,19 +125,47 @@ def blocks(lines):
     flush()
     return out
 
+def image_size(data):
+    """Width and height of PNG or WebP bytes, or None."""
+    import struct
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        kind = data[12:16]
+        if kind == b"VP8X":
+            return 1 + int.from_bytes(data[24:27], "little"), 1 + int.from_bytes(data[27:30], "little")
+        if kind == b"VP8 ":
+            w, h = struct.unpack("<HH", data[26:30])
+            return w & 0x3FFF, h & 0x3FFF
+        if kind == b"VP8L":
+            b = int.from_bytes(data[21:25], "little")
+            return (b & 0x3FFF) + 1, ((b >> 14) & 0x3FFF) + 1
+    return None
+
+def wide(md_image):
+    """' class="wide"' for images much wider than tall (e.g. two charts side by side)."""
+    m = re.search(r"data:image/\w+;base64,([^)\s]+)", md_image)
+    size = image_size(base64.b64decode(m.group(1))[:64]) if m else None
+    return ' class="wide"' if size and size[0] > 2.4 * size[1] else ""
+
 def render(bl, ctx, refs=False):
     out, i = [], 0
     while i < len(bl):
         kind, data = bl[i]
         nxt = bl[i + 1] if i + 1 < len(bl) else None
-        if kind == "p" and re.fullmatch(r"\*\*Figure\s+\d+.*\*\*", data.strip()) and nxt and nxt[0] == "p" \
+        if kind == "p" and re.fullmatch(r"\*\*Table\s+[A-Z]?\d+.*\*\*", data.strip()) and nxt and nxt[0] == "table":
+            cap = re.fullmatch(r"\*\*(.*)\*\*", data.strip()).group(1)
+            m = re.match(r"(Table\s+[A-Z]?\d+[.:]?)\s*(.*)", cap)
+            out.append(f'<figure class="table"><figcaption><span class="figlabel">{fmt(m.group(1))}</span> {fmt(m.group(2))}</figcaption>{render([nxt], ctx)}</figure>')
+            i += 2; continue
+        if kind == "p" and re.fullmatch(r"\*\*Figure\s+[A-Z]?\d+.*\*\*", data.strip()) and nxt and nxt[0] == "p" \
                 and re.fullmatch(r"!\[[^\]]*\]\([^)]*\)", nxt[1].strip(), flags=re.S):
             cap = re.fullmatch(r"\*\*(.*)\*\*", data.strip()).group(1)
-            m = re.match(r"(Figure\s+\d+[.:]?)\s*(.*)", cap)
-            out.append(f'<figure>{inline(nxt[1], ctx)}<figcaption><span class="figlabel">{fmt(m.group(1))}</span> {fmt(m.group(2))}</figcaption></figure>')
+            m = re.match(r"(Figure\s+[A-Z]?\d+[.:]?)\s*(.*)", cap)
+            out.append(f'<figure{wide(nxt[1])}>{inline(nxt[1], ctx)}<figcaption><span class="figlabel">{fmt(m.group(1))}</span> {fmt(m.group(2))}</figcaption></figure>')
             i += 2; continue
         if kind == "p" and re.fullmatch(r"!\[[^\]]*\]\([^)]*\)", data.strip(), flags=re.S):
-            out.append(f"<figure>{inline(data, ctx)}</figure>")
+            out.append(f"<figure{wide(data)}>{inline(data, ctx)}</figure>")
         elif kind == "p" and refs and re.match(SUP_RUN, data.strip()):
             n = re.match(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]+", data.strip()).group(0).translate(SUP)
             body = re.sub(r"^" + SUP_RUN + r"\s*", "", data.strip())
@@ -153,8 +181,12 @@ def render(bl, ctx, refs=False):
             rows = [r for r in data if not re.fullmatch(r"\|?[\s:|-]+\|?", r)]
             cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
             if cells:
-                h = "".join(f"<th>{inline(c, ctx)}</th>" for c in cells[0])
-                b = "".join("<tr>" + "".join(f"<td>{inline(c, ctx)}</td>" for c in r) + "</tr>" for r in cells[1:])
+                # columns of figures are right-aligned
+                isnum = lambda c: re.fullmatch(r"\**[\d.,%–−-]+\**", c) is not None
+                num = [bool(cells[1:]) and all(isnum(r[j]) for r in cells[1:] if j < len(r)) for j in range(len(cells[0]))]
+                cl = lambda j: ' class="num"' if j < len(num) and num[j] else ""
+                h = "".join(f"<th{cl(j)}>{inline(c, ctx)}</th>" for j, c in enumerate(cells[0]))
+                b = "".join("<tr>" + "".join(f"<td{cl(j)}>{inline(c, ctx)}</td>" for j, c in enumerate(r)) + "</tr>" for r in cells[1:])
                 out.append(f"<table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>")
         i += 1
     return "\n".join(out)
@@ -195,10 +227,11 @@ def build_sections(sections, ctx, numbered):
     for name, lines in sections:
         is_abs = name.lower() == "abstract"
         is_refs = name.lower() in ("references", "bibliography")
+        is_app = name.lower().startswith("appendi")
         content = render(blocks(lines), ctx, refs=is_refs)
         if not content.strip():
             continue
-        if numbered and not (is_abs or is_refs):
+        if numbered and not (is_abs or is_refs or is_app):
             n += 1
             head = f'<h2><span class="secnum">{n}</span>{html.escape(name)}</h2>'
         else:

@@ -42,6 +42,7 @@
 .latex figure { margin: 1.2em 0; text-align: center; }
 .latex figure img { max-width: 82%; height: auto; display: inline-block; }
 .latex figure.lead img { max-width: 62%; }
+.latex figure.wide img { max-width: 100%; }
 .latex figcaption { margin-top: 0.7em; padding: 0 2em; text-align: justify; text-align-last: center; }
 
 /* abstract */
@@ -79,8 +80,19 @@
 .latex th, .latex td { padding: 0.15em 0.7em; text-align: left; border: 0; }
 .latex thead th { border-top: 1px solid #000; border-bottom: 1px solid #000; }
 .latex tbody tr:last-child td { border-bottom: 1px solid #000; }
+.latex th.num, .latex td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.latex figure.table figcaption { margin: 0 0 0.6em; }
+.latex figure.table table { margin: 0 auto; }
 
-/* references */
+/* references: citation numbers jump to their entry */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.latex section.references p.ref { scroll-margin-top: 30vh; border-radius: 2px; }
+.latex section.references p.ref:target { animation: ref-target 3s ease-out; }
+@keyframes ref-target {
+  0%, 45% { background: rgba(25, 112, 111, 0.13); box-shadow: 0 0 0 0.3em rgba(25, 112, 111, 0.13); }
+  100% { background: transparent; box-shadow: 0 0 0 0.3em transparent; }
+}
 .latex section.references p.ref { text-indent: 0; padding-left: 2.2em; position: relative; margin-bottom: 0.45em; text-align: left; }
 .latex section.references .refnum { position: absolute; left: 0; }
 
@@ -89,4 +101,9 @@
   .latex section.abstract { margin: 0 0 1.6em; }
   .latex figure img, .latex figure.lead img { max-width: 100%; }
   .latex figcaption { padding: 0; }
+  .latex th, .latex td { padding: 0.15em 0.45em; }
+}
+@media (max-width: 400px) {
+  .latex table { font-size: 0.8em; }
+  .latex th, .latex td { padding: 0.15em 0.3em; }
 }
