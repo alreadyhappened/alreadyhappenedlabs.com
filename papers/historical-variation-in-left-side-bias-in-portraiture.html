@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500&display=swap">
   <link rel="stylesheet" href="../style.css?v=c74e2ec5">
-  <link rel="stylesheet" href="../assets/paper-web.css?v=3faccc3d">
+  <link rel="stylesheet" href="../assets/paper-web.css?v=46931b45">
 </head>
 <body>
 
@@ -28,12 +28,13 @@
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap paper-layout">
+<nav class="toc" aria-label="Sections"><ol><li><a href="#abstract"><span>Abstract</span></a></li><li><a href="#introduction"><span class="n">1</span><span>Introduction</span></a><ol><li><a href="#1-1-hemispheric-asymmetry-and-emotional-expression"><span class="n">1.1</span><span>Hemispheric asymmetry and emotional expression</span></a></li><li><a href="#1-2-left-side-bias-in-portraiture"><span class="n">1.2</span><span>Left-side bias in portraiture</span></a></li><li><a href="#1-3-historical-variation"><span class="n">1.3</span><span>Historical variation</span></a></li><li><a href="#1-4-research-questions-and-hypotheses"><span class="n">1.4</span><span>Research questions and hypotheses</span></a></li></ol></li><li><a href="#methods"><span class="n">2</span><span>Methods</span></a><ol><li><a href="#2-1-data-collection"><span class="n">2.1</span><span>Data collection</span></a></li><li><a href="#2-2-head-orientation-classification-and-validation"><span class="n">2.2</span><span>Head orientation classification and validation</span></a></li><li><a href="#2-3-sample-controls"><span class="n">2.3</span><span>Sample controls</span></a></li><li><a href="#2-4-historical-periodisation"><span class="n">2.4</span><span>Historical periodisation</span></a></li></ol></li><li><a href="#results"><span class="n">3</span><span>Results</span></a><ol><li><a href="#3-1-paintings-only"><span class="n">3.1</span><span>Paintings only</span></a></li><li><a href="#3-2-paintings-and-photographs"><span class="n">3.2</span><span>Paintings and photographs</span></a></li><li><a href="#3-3-variation-across-cultural-eras"><span class="n">3.3</span><span>Variation across cultural eras</span></a></li><li><a href="#3-4-sensitivity-analyses"><span class="n">3.4</span><span>Sensitivity analyses</span></a></li></ol></li><li><a href="#discussion"><span class="n">4</span><span>Discussion</span></a><ol><li><a href="#4-1-interpretation-and-implications"><span class="n">4.1</span><span>Interpretation and implications</span></a></li><li><a href="#4-2-limitations-and-future-research"><span class="n">4.2</span><span>Limitations and future research</span></a></li><li><a href="#4-3-conclusion"><span class="n">4.3</span><span>Conclusion</span></a></li></ol></li><li><a href="#references"><span>References</span></a></li><li><a href="#appendix"><span>Appendix</span></a><ol><li><a href="#a-1-dataset-construction"><span class="n">A.1</span><span>Dataset construction</span></a></li><li><a href="#a-2-head-orientation-coding"><span class="n">A.2</span><span>Head orientation coding</span></a></li><li><a href="#a-3-additional-temporal-analyses"><span class="n">A.3</span><span>Additional temporal analyses</span></a></li><li><a href="#a-4-turning-angle"><span class="n">A.4</span><span>Turning angle</span></a></li><li><a href="#a-5-uncapped-artist-contributions"><span class="n">A.5</span><span>Uncapped artist contributions</span></a></li><li><a href="#a-6-sitter-gender"><span class="n">A.6</span><span>Sitter gender</span></a></li></ol></li></ol></nav>
 <article class="latex">
 <header class="titleblock">
   <h1>Historical Variation in Left-Side Bias in Portraiture</h1>
   <p class="author">Stefan Kelly, Already Happened Labs</p>
-  <div class="actions"><a href="historical-variation-in-left-side-bias-in-portraiture.pdf" download>Download PDF</a></div>
+  <div class="actions"><a href="historical-variation-in-left-side-bias-in-portraiture.pdf" download>Download PDF</a> <a href="../blog/i-analysed-58406-portraits-to-see.html">Read the blog version</a></div>
 </header>
 <figure class="lead"><img src="historical-variation-in-left-side-bias-in-portraiture/image1.png" alt=""></figure>
 <section id="abstract" class="abstract">
@@ -42,27 +43,27 @@
 </section>
 <section id="introduction" class="">
 <h2><span class="secnum">1</span>Introduction</h2>
-<h3>1.1 Hemispheric asymmetry and emotional expression</h3>
+<h3 id="1-1-hemispheric-asymmetry-and-emotional-expression">1.1 Hemispheric asymmetry and emotional expression</h3>
 <p>The two hemispheres of the human brain contribute differently to the processing and display of emotions, with the right hemisphere contributing disproportionately to emotional facial expression. As the right hemisphere predominantly controls the left side of the face, particularly the lower face, research has found a small but consistent effect of the left side displaying more emotion in humans.<sup><a href="#ref-1">1</a>,<a href="#ref-2">2</a>,<a href="#ref-3">3</a>,<a href="#ref-4">4</a></sup></p>
 <p>Experimental studies have found that people are more likely to present their left cheek when asked to express emotion and their right cheek when asked to conceal it.<sup><a href="#ref-5">5</a></sup> Head turns of as little as 15 degrees have been found to influence perceived emotional expressivity.<sup><a href="#ref-6">6</a></sup></p>
-<h3>1.2 Left-side bias in portraiture</h3>
+<h3 id="1-2-left-side-bias-in-portraiture">1.2 Left-side bias in portraiture</h3>
 <p>A 1973 study of 1,474 Western portrait paintings found that 60% predominantly showed the left side of the sitter's face. This bias was stronger in portraits of women (68%) than men (56%).<sup><a href="#ref-7">7</a></sup></p>
 <p>Subsequent studies have found similar biases across painted and photographic portraits.<sup><a href="#ref-8">8</a>,<a href="#ref-9">9</a>,<a href="#ref-10">10</a>,<a href="#ref-5">5</a>,<a href="#ref-11">11</a></sup></p>
 <p>The greater emotional expressivity of the left side of the face offers a potential explanation for this preference. Posing preferences have also been found to vary by gender, occupation and social status.<sup><a href="#ref-12">12</a>,<a href="#ref-13">13</a>,<a href="#ref-14">14</a>,<a href="#ref-15">15</a>,<a href="#ref-16">16</a>,<a href="#ref-17">17</a>,<a href="#ref-18">18</a>,<a href="#ref-19">19</a></sup> Alternative explanations include studio lighting, artistic conventions and visual preferences.<sup><a href="#ref-20">20</a>,<a href="#ref-21">21</a>,<a href="#ref-22">22</a>,<a href="#ref-23">23</a></sup></p>
-<h3>1.3 Historical variation</h3>
+<h3 id="1-3-historical-variation">1.3 Historical variation</h3>
 <p>Previous studies of 933 and 3,184 European portrait paintings found similar patterns of historical variation in left-side bias, with a peak in the Renaissance, a decline through the seventeenth and eighteenth centuries, and a subsequent increase.<sup><a href="#ref-24">24</a>,<a href="#ref-25">25</a></sup></p>
 <p>Historical variation has also been identified in portraits of academics and in self-portraiture.<sup><a href="#ref-13">13</a>,<a href="#ref-22">22</a>,<a href="#ref-26">26</a></sup></p>
 <p>More recent research has used computational methods to analyse head orientation across 11,000 painted portraits.<sup><a href="#ref-27">27</a></sup></p>
 <p>Iain McGilchrist has proposed that the relative influence of the two hemispheres on Western culture has varied throughout history. His account associates the Renaissance and Romantic Era with a greater influence of the right hemisphere, relative to the Enlightenment and modern era.</p>
 <p>Previous findings on historical variation in portrait orientation have informed this account.<sup><a href="#ref-28">28</a>,<a href="#ref-29">29</a>,<a href="#ref-24">24</a>,<a href="#ref-22">22</a></sup></p>
-<h3>1.4 Research questions and hypotheses</h3>
+<h3 id="1-4-research-questions-and-hypotheses">1.4 Research questions and hypotheses</h3>
 <p>The present study sought to replicate previous findings at greater scale, extend the analysis into the present day and examine variation in left-side bias across cultural eras.</p>
 <p>Three hypotheses were informed by theories of historical variation in hemispheric influence:</p>
 <ol><li>The Renaissance will be more left-biased than the Reformation and Enlightenment.</li><li>The Romantic Era will be more left-biased than the Enlightenment.</li><li>The Postmodern Era and the twenty-first century will be less left-biased than the Renaissance and Romantic Era.</li></ol>
 </section>
 <section id="methods" class="">
 <h2><span class="secnum">2</span>Methods</h2>
-<h3>2.1 Data collection</h3>
+<h3 id="2-1-data-collection">2.1 Data collection</h3>
 <p>Painted portraits were sourced from Wikidata, which holds structured records linking artworks to their date, artist, country of origin and an image on Wikimedia Commons.</p>
 <p>To be included in the dataset, a work needed to meet four criteria:</p>
 <ol><li>A known date, precise to the year or decade, between 1300 and 2026.</li><li>A single sitter, excluding self-portraits.</li><li>European origin, determined by the artist's citizenship or the recorded country of origin of the work.</li><li>An image available on Wikimedia Commons.</li></ol>
@@ -70,53 +71,53 @@
 <p>The availability of painted portraits declined considerably after 1950, partly due to copyright restrictions<sup><a href="#ref-30">30</a></sup> and partly due to photography becoming the predominant medium of portraiture.</p>
 <p>This was addressed in two ways. The smaller sample of paintings from 1950 onwards was retained for a paintings-only analysis, while photographic portraits were collected to increase the sample size for this period.</p>
 <p>Photographs were sourced from Wikimedia Commons' yearly archives, supplemented by the Anefo, German Federal Archive and Fortepan archives. For the photographs, the sample was expanded to the wider West beyond Europe, including the US, Australia, and Canada.</p>
-<h3>2.2 Head orientation classification and validation</h3>
+<h3 id="2-2-head-orientation-classification-and-validation">2.2 Head orientation classification and validation</h3>
 <p>While previous research usually judged head orientation, using criteria such as whether the far ear was in frame or not,<sup><a href="#ref-25">25</a></sup> the scale of this study required a more automated approach, which also then required more specific rules.</p>
 <p>To judge what we wanted the automated detector to count as a certain orientation, a random sample of several hundred portraits was manually coded into four categories: left cheek, right cheek, frontal and unusable. The same images were then processed using Apple Vision and Google's MediaPipe Face Landmarker, and results compared to arrive at an overall rule.</p>
 <p>Averaging the outputs of the software detectors resulted in agreement with manual coding 85% of the time. All disagreements occurred around the threshold between frontal and turned portraits. No portraits manually coded as left-facing were classified as right-facing, or vice versa.</p>
 <p>Overall, this was satisfactory.</p>
 <p>Sensitivity analyses were also to be run for alternative rules, i.e. what if you demanded a harsher turn to count a head as being oriented in a given way.</p>
 <p>This process was repeated for the photographs, to near identical results.</p>
-<h3>2.3 Sample controls</h3>
+<h3 id="2-3-sample-controls">2.3 Sample controls</h3>
 <p>Frontal portraits were excluded from the primary analysis, which examined the proportion of left-facing portraits relative to right-facing portraits.</p>
 <p>Some painters were also contributing heavily to the sample. Anthony van Dyck, for example, contributed 384. To prevent any individual preference influencing the results, contributions for any given artist was capped at five.</p>
 <p>Historically, women were positioned left-facing more often,<sup><a href="#ref-7">7</a></sup> so sitter gender would also be added as a control in sensitivity analyses.</p>
-<h3>2.4 Historical periodisation</h3>
+<h3 id="2-4-historical-periodisation">2.4 Historical periodisation</h3>
 <p>A second analysis grouped portraits by cultural era, with periods informed by McGilchrist's account of Western history:<sup><a href="#ref-28">28</a></sup></p>
 <ul><li>Renaissance (1300–1516)</li><li>Reformation and Counter-Reformation (1517–1648)</li><li>Enlightenment (1649–1789)</li><li>Romanticism and the Industrial Revolution (1790–1899)</li><li>Modern and Postmodern Era (1900–2026)</li></ul>
 <p>The modern period was also divided into the Modern Era, Postmodern Era and twenty-first century.</p>
 </section>
 <section id="results" class="">
 <h2><span class="secnum">3</span>Results</h2>
-<h3>3.1 Paintings only</h3>
+<h3 id="3-1-paintings-only">3.1 Paintings only</h3>
 <p>Left-sidedness varied significantly over time.</p>
 <p>Our sample starts at a relative high-point, before seeing a decrease through to the 18th century. It hits a low point in the middle of the Enlightenment before rising again through the Romantic Era.</p>
 <p>Left-side bias then continued to rise into the Modern Era before declining again.</p>
 <p>The smaller sample of paintings after 1950 produced considerably wider confidence intervals, which re-emphasised the purpose of introducing photographs.</p>
 <figure><img src="historical-variation-in-left-side-bias-in-portraiture/image2.png" alt=""><figcaption><span class="figlabel">Figure 1.</span> Left-side bias in painted portraits by half-century.</figcaption></figure>
-<h3>3.2 Paintings and photographs</h3>
+<h3 id="3-2-paintings-and-photographs">3.2 Paintings and photographs</h3>
 <p>With the inclusion of photographs, a rightward trend can be observed from the early twentieth century to the present day. This follows the same general pattern as the paintings-only sample.</p>
 <p>Analysis by decade shows a notable increase in left-side bias during the 1920s. The decline that follows that relative peak sees the present day close to Enlightenment levels.</p>
 <figure><img src="historical-variation-in-left-side-bias-in-portraiture/image3.png" alt=""><figcaption><span class="figlabel">Figure 2.</span> Left-side bias by decade from 1900 onwards.</figcaption></figure>
-<h3>3.3 Variation across cultural eras</h3>
+<h3 id="3-3-variation-across-cultural-eras">3.3 Variation across cultural eras</h3>
 <figure><img src="historical-variation-in-left-side-bias-in-portraiture/image4.png" alt=""><figcaption><span class="figlabel">Figure 3.</span> Left-side bias by cultural era.</figcaption></figure>
 <p class="runin"><strong>Hypothesis 1 (supported):</strong> The Renaissance was significantly more left-biased than both the Reformation (95% CI: 11.9 to 23.5 percentage points) and the Enlightenment (95% CI: 17.8 to 29.0 percentage points).</p>
 <p class="runin"><strong>Hypothesis 2 (supported):</strong> The Romantic Era was significantly more left-biased than the Enlightenment, although the difference was less pronounced (95% CI: 0.6 to 5.2 percentage points).</p>
 <p class="runin"><strong>Hypothesis 3 (partially supported):</strong> The Renaissance was significantly more left-biased than both the Postmodern Era (95% CI: 13.4 to 24.6 percentage points) and the twenty-first century (95% CI: 16.9 to 28.0 percentage points). However, neither period differed significantly from the Romantic Era.</p>
-<h3>3.4 Sensitivity analyses</h3>
+<h3 id="3-4-sensitivity-analyses">3.4 Sensitivity analyses</h3>
 <p class="runin"><strong>Turning angle.</strong> The same pattern is held when using both a stricter and looser rule for deciding when a frontal portrait becomes turned.</p>
 <p class="runin"><strong>Artist contributions.</strong> Removing the cap of five portraits per artist did not meaningfully change the results.</p>
 <p class="runin"><strong>Sitter gender.</strong> Women were more likely to be depicted showing their left cheek. Controlling for gender produced negligible differences in the results, as the proportion of female sitters remained consistent across eras.</p>
 </section>
 <section id="discussion" class="">
 <h2><span class="secnum">4</span>Discussion</h2>
-<h3>4.1 Interpretation and implications</h3>
+<h3 id="4-1-interpretation-and-implications">4.1 Interpretation and implications</h3>
 <p>The difficult thing about studying historical variation in human experience is the lack of direct, usable psychological evidence. Art is one area that could offer an indirect lens. If we can identify psychological phenomena that can be studied through art, it may allow us to better understand how the experience of being a person has changed over time.</p>
 <p>Left-side bias in portraiture does seem to vary over time. Given that the relationship between facial asymmetry and emotional expression is already well-established,<sup><a href="#ref-1">1</a>,<a href="#ref-2">2</a>,<a href="#ref-3">3</a>,<a href="#ref-4">4</a></sup> these results broadly align with McGilchrist's account of Western history viewed as an oscillation between left and right-hemispheric dominance.<sup><a href="#ref-28">28</a></sup></p>
-<h3>4.2 Limitations and future research</h3>
+<h3 id="4-2-limitations-and-future-research">4.2 Limitations and future research</h3>
 <p>While both the painted and photographic samples show a similar trend after 1950, further research into posing preferences across the two mediums could help establish the extent to which they are directly comparable.</p>
 <p>The question of greater interest is whether changes in artistic expression reflect changes in how people experience the world. The present study cannot establish this. Future research could identify other features of art with known psychological associations and examine whether they follow similar historical patterns. This would also offer a way of studying historical variation in hemispheric influence beyond facial asymmetry.</p>
-<h3>4.3 Conclusion</h3>
+<h3 id="4-3-conclusion">4.3 Conclusion</h3>
 <p>Periods of cultural flourishing, such as the Renaissance, are generally understood through their artistic, scientific and intellectual achievements. Less is known about how people experienced the world during these periods, and what role their inner lives played in bringing about these achievements.</p>
 <p>The present study establishes that a feature of artistic expression associated with emotional expressivity varies considerably throughout Western history, with a particularly strong bias during the Renaissance and relative recoveries in later periods of cultural change. The trend over the past century has been in the opposite direction. If these patterns reflect changes in human experience, understanding the psychological conditions that accompanied earlier periods of cultural flourishing may help us understand what is missing today.</p>
 </section>
@@ -155,32 +156,33 @@
 </section>
 <section id="appendix" class="">
 <h2>Appendix</h2>
-<h3>A.1 Dataset construction</h3>
+<h3 id="a-1-dataset-construction">A.1 Dataset construction</h3>
 <p>The Wikidata pull included items tagged as portraits and classified as paintings, pastels, miniatures or watercolours. Eligible works had a year or decade between 1300 and 2026, European origin (artist citizenship or work origin, including historical states), and an available Commons image. Self-portraits, group, family and double portraits were excluded.</p>
 <p>The sample was unevenly distributed through time. 829 artists contributed more than five paintings, with van Dyck contributing 384. A five-work cap was applied to reduce the influence of prolific individual artists. The proportion of women remained at 25–27% across relevant eras.</p>
 <figure class="table"><figcaption><span class="figlabel">Table A1.</span> Portraits collected, by century.</figcaption><table><thead><tr><th>Century</th><th class="num">Paintings</th><th class="num">Photographs</th><th class="num">Total</th></tr></thead><tbody><tr><td>14th</td><td class="num">2</td><td class="num">–</td><td class="num">2</td></tr><tr><td>15th</td><td class="num">273</td><td class="num">–</td><td class="num">273</td></tr><tr><td>16th</td><td class="num">2,601</td><td class="num">–</td><td class="num">2,601</td></tr><tr><td>17th</td><td class="num">6,664</td><td class="num">–</td><td class="num">6,664</td></tr><tr><td>18th</td><td class="num">8,258</td><td class="num">–</td><td class="num">8,258</td></tr><tr><td>19th</td><td class="num">13,634</td><td class="num">–</td><td class="num">13,634</td></tr><tr><td>20th</td><td class="num">5,281</td><td class="num">5,998</td><td class="num">11,279</td></tr><tr><td>21st</td><td class="num">137</td><td class="num">15,558</td><td class="num">15,695</td></tr><tr><td><strong>Total</strong></td><td class="num"><strong>36,850</strong></td><td class="num"><strong>21,556</strong></td><td class="num"><strong>58,406</strong></td></tr></tbody></table></figure>
 <figure class="table"><figcaption><span class="figlabel">Table A2.</span> Portraits remaining after frontal portraits were excluded.</figcaption><table><thead><tr><th>Century</th><th class="num">Paintings</th><th class="num">Photographs</th><th class="num">Total</th></tr></thead><tbody><tr><td>14th</td><td class="num">1</td><td class="num">–</td><td class="num">1</td></tr><tr><td>15th</td><td class="num">251</td><td class="num">–</td><td class="num">251</td></tr><tr><td>16th</td><td class="num">2,252</td><td class="num">–</td><td class="num">2,252</td></tr><tr><td>17th</td><td class="num">5,472</td><td class="num">–</td><td class="num">5,472</td></tr><tr><td>18th</td><td class="num">6,079</td><td class="num">–</td><td class="num">6,079</td></tr><tr><td>19th</td><td class="num">8,664</td><td class="num">–</td><td class="num">8,664</td></tr><tr><td>20th</td><td class="num">2,717</td><td class="num">2,621</td><td class="num">5,338</td></tr><tr><td>21st</td><td class="num">59</td><td class="num">3,444</td><td class="num">3,503</td></tr><tr><td><strong>Total</strong></td><td class="num"><strong>25,495</strong></td><td class="num"><strong>6,065</strong></td><td class="num"><strong>31,560</strong></td></tr></tbody></table></figure>
 <figure class="table"><figcaption><span class="figlabel">Table A3.</span> The primary dataset: frontal portraits excluded and contributions capped at five per artist.</figcaption><table><thead><tr><th>Century</th><th class="num">Paintings</th><th class="num">Photographs</th><th class="num">Total</th></tr></thead><tbody><tr><td>14th</td><td class="num">1</td><td class="num">–</td><td class="num">1</td></tr><tr><td>15th</td><td class="num">164</td><td class="num">–</td><td class="num">164</td></tr><tr><td>16th</td><td class="num">1,001</td><td class="num">–</td><td class="num">1,001</td></tr><tr><td>17th</td><td class="num">1,953</td><td class="num">–</td><td class="num">1,953</td></tr><tr><td>18th</td><td class="num">2,183</td><td class="num">–</td><td class="num">2,183</td></tr><tr><td>19th</td><td class="num">4,425</td><td class="num">–</td><td class="num">4,425</td></tr><tr><td>20th</td><td class="num">1,407</td><td class="num">2,621</td><td class="num">4,028</td></tr><tr><td>21st</td><td class="num">58</td><td class="num">3,444</td><td class="num">3,502</td></tr><tr><td><strong>Total</strong></td><td class="num"><strong>11,192</strong></td><td class="num"><strong>6,065</strong></td><td class="num"><strong>17,257</strong></td></tr></tbody></table></figure>
 <figure><img src="historical-variation-in-left-side-bias-in-portraiture/image5.webp" alt=""><figcaption><span class="figlabel">Figure A1.</span> Painted portraits collected, by century.</figcaption></figure>
-<h3>A.2 Head orientation coding</h3>
+<h3 id="a-2-head-orientation-coding">A.2 Head orientation coding</h3>
 <p>Previous manual coding criteria included visibility of ears and the relative area of skin visible on either side of the face. Where only one unobscured ear was visible, that side was coded. Where ears were obscured, relative facial skin area was used instead. The present study used a normalised nose-offset threshold of 0.10.</p>
-<h3>A.3 Additional temporal analyses</h3>
+<h3 id="a-3-additional-temporal-analyses">A.3 Additional temporal analyses</h3>
 <figure><img src="historical-variation-in-left-side-bias-in-portraiture/image6.webp" alt=""><figcaption><span class="figlabel">Figure A2.</span> Left-side bias in painted portraits by half-century, with cultural eras marked.</figcaption></figure>
 <figure><img src="historical-variation-in-left-side-bias-in-portraiture/image7.webp" alt=""><figcaption><span class="figlabel">Figure A3.</span> Left-side bias in painted portraits, with each era split at its midpoint.</figcaption></figure>
 <figure><img src="historical-variation-in-left-side-bias-in-portraiture/image8.webp" alt=""><figcaption><span class="figlabel">Figure A4.</span> Left-side bias in paintings and photographs combined, by half-century.</figcaption></figure>
-<h3>A.4 Turning angle</h3>
+<h3 id="a-4-turning-angle">A.4 Turning angle</h3>
 <p>The analysis was repeated using a stricter threshold of 0.15 and a looser threshold of 0.05. The general shape persisted. The Reformation was most sensitive: slightly turned portraits leaned left while strongly turned portraits leaned right, with a similar effect to a lesser extent in the Enlightenment.</p>
 <figure><img src="historical-variation-in-left-side-bias-in-portraiture/image9.webp" alt=""><figcaption><span class="figlabel">Figure A5.</span> Left-side bias by cultural era with the stricter threshold (0.15).</figcaption></figure>
 <figure><img src="historical-variation-in-left-side-bias-in-portraiture/image10.webp" alt=""><figcaption><span class="figlabel">Figure A6.</span> Left-side bias by cultural era with the looser threshold (0.05).</figcaption></figure>
-<h3>A.5 Uncapped artist contributions</h3>
+<h3 id="a-5-uncapped-artist-contributions">A.5 Uncapped artist contributions</h3>
 <p>Removing the five-work cap did not meaningfully alter the historical trend.</p>
 <figure><img src="historical-variation-in-left-side-bias-in-portraiture/image11.webp" alt=""><figcaption><span class="figlabel">Figure A7.</span> Left-side bias by cultural era without the cap on artist contributions.</figcaption></figure>
-<h3>A.6 Sitter gender</h3>
+<h3 id="a-6-sitter-gender">A.6 Sitter gender</h3>
 <p>Women were historically more likely to be depicted showing the left cheek. The gender-controlled analysis was restricted to paintings with known sitter gender, producing wider confidence intervals. Differences between adjusted and unadjusted estimates were negligible given the consistent proportion of female sitters across relevant eras.</p>
 <figure class="wide"><img src="historical-variation-in-left-side-bias-in-portraiture/image12.webp" alt=""><figcaption><span class="figlabel">Figure A8.</span> Left-side bias by cultural era, adjusted for sitter gender (left) and unadjusted (right).</figcaption></figure>
 </section>
 </article>
 </main>
 
+<script src="../assets/paper-toc.js?v=148aab16"></script>
 </body>
 </html>

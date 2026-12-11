@@ -13,6 +13,8 @@ The PDF is typeset like a standard LaTeX article (Latin Modern fonts, US Letter)
 
 Options:
   --psyarxiv URL   link for the "Open on PsyArXiv" button (left out if not given)
+  --blog URL       link for the "Read the blog version" button (left out if not given),
+                   e.g. ../blog/i-analysed-58406-portraits-to-see.html
   --slug NAME      file name to use (default: made from the title)
   --date "Month Year"  shown under the title on the Working papers list
   --keep-print     keep the intermediate print HTML (for checking the PDF layout)
@@ -174,7 +176,7 @@ def render(bl, ctx, refs=False):
             cls = ' class="runin"' if data.strip().startswith("**") else ""
             out.append(f"<p{cls}>{inline(data, ctx)}</p>")
         elif kind == "h3":
-            out.append(f"<h3>{html.escape(plain(data))}</h3>")
+            out.append(f'<h3 id="{slugify(plain(data))}">{html.escape(plain(data))}</h3>')
         elif kind in ("ul", "ol"):
             out.append(f"<{kind}>" + "".join(f"<li>{inline(x, ctx)}</li>" for x in data) + f"</{kind}>")
         elif kind == "table":
@@ -255,8 +257,25 @@ NAV = """<header class="site-header">
   </div>
 </header>"""
 
-def web_page(title, authors, lead_html, body, slug, psyarxiv):
+def toc_html(body):
+    """Section list for the left-hand navigation, read from the finished page body."""
+    items = []
+    for m in re.finditer(r'<section id="([^"]+)"[^>]*>\s*<h2>(?:<span class="secnum">(\d+)</span>)?(.*?)</h2>'
+                         r'|<h3 id="([^"]+)">(.*?)</h3>', body):
+        if m.group(1):
+            items.append((m.group(1), m.group(2) or "", m.group(3), []))
+        elif items:
+            n = re.match(r"((?:[A-Z]\.)?\d+(?:\.\d+)*)\.?\s+(.*)", m.group(5))
+            items[-1][3].append((m.group(4), n.group(1), n.group(2)) if n else (m.group(4), "", m.group(5)))
+    link = lambda i, n, t: f'<a href="#{i}">' + (f'<span class="n">{n}</span>' if n else "") + f"<span>{t}</span></a>"
+    li = "".join(f"<li>{link(i, n, t)}" + (f"<ol>{''.join(f'<li>{link(*x)}</li>' for x in subs)}</ol>" if subs else "") + "</li>"
+                 for i, n, t, subs in items)
+    return f'<nav class="toc" aria-label="Sections"><ol>{li}</ol></nav>'
+
+def web_page(title, authors, lead_html, body, slug, psyarxiv, blog=None):
     buttons = [f'<a href="{slug}.pdf" download>Download PDF</a>']
+    if blog:
+        buttons.append(f'<a href="{html.escape(blog, quote=True)}">Read the blog version</a>')
     if psyarxiv:
         buttons.append(f'<a href="{html.escape(psyarxiv, quote=True)}" target="_blank" rel="noopener">Open on PsyArXiv</a>')
     t = html.escape(title)
@@ -279,7 +298,8 @@ def web_page(title, authors, lead_html, body, slug, psyarxiv):
 
 {NAV}
 
-<main class="wrap">
+<main class="wrap paper-layout">
+{toc_html(body)}
 <article class="latex">
 <header class="titleblock">
   <h1>{t}</h1>
@@ -291,6 +311,7 @@ def web_page(title, authors, lead_html, body, slug, psyarxiv):
 </article>
 </main>
 
+<script src="../assets/paper-toc.js"></script>
 </body>
 </html>
 """
@@ -348,6 +369,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("markdown")
     ap.add_argument("--psyarxiv")
+    ap.add_argument("--blog")
     ap.add_argument("--slug")
     ap.add_argument("--date", help='month shown on the Working papers list, e.g. "August 2026"')
     ap.add_argument("--keep-print", action="store_true")
@@ -363,7 +385,7 @@ def main():
     lead_html = "\n".join(f'<figure class="lead">{inline(l, ctx)}</figure>' for l in lead)
     web_body = build_sections(sections, ctx, numbered=True)
     out = papers / f"{slug}.html"
-    out.write_text(web_page(title, authors, lead_html, web_body, slug, a.psyarxiv), encoding="utf-8")
+    out.write_text(web_page(title, authors, lead_html, web_body, slug, a.psyarxiv, a.blog), encoding="utf-8")
 
     # same images, numbered sections, LaTeX-article styling
     ctx = Ctx(slug, imgdir)
