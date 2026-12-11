@@ -259,17 +259,9 @@ NAV = """<header class="site-header">
 
 def toc_html(body):
     """Section list for the left-hand navigation, read from the finished page body."""
-    items = []
-    for m in re.finditer(r'<section id="([^"]+)"[^>]*>\s*<h2>(?:<span class="secnum">(\d+)</span>)?(.*?)</h2>'
-                         r'|<h3 id="([^"]+)">(.*?)</h3>', body):
-        if m.group(1):
-            items.append((m.group(1), m.group(2) or "", m.group(3), []))
-        elif items:
-            n = re.match(r"((?:[A-Z]\.)?\d+(?:\.\d+)*)\.?\s+(.*)", m.group(5))
-            items[-1][3].append((m.group(4), n.group(1), n.group(2)) if n else (m.group(4), "", m.group(5)))
-    link = lambda i, n, t: f'<a href="#{i}">' + (f'<span class="n">{n}</span>' if n else "") + f"<span>{t}</span></a>"
-    li = "".join(f"<li>{link(i, n, t)}" + (f"<ol>{''.join(f'<li>{link(*x)}</li>' for x in subs)}</ol>" if subs else "") + "</li>"
-                 for i, n, t, subs in items)
+    items = re.findall(r'<section id="([^"]+)"[^>]*>\s*<h2>(?:<span class="secnum">(\d+)</span>)?(.*?)</h2>', body)
+    li = "".join(f'<li><a href="#{i}">' + (f'<span class="n">{n}</span>' if n else "") + f"<span>{t}</span></a></li>"
+                 for i, n, t in items)
     return f'<nav class="toc" aria-label="Sections"><ol>{li}</ol></nav>'
 
 def web_page(title, authors, lead_html, body, slug, psyarxiv, blog=None):
