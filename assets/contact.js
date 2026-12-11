@@ -3,17 +3,22 @@
   const form = document.getElementById('contact');
   if (!form) return;
   form.noValidate = true; // an empty box just gets focus, no browser warning
-  const box = form.elements.message, button = form.querySelector('button'),
+  const box = form.elements.message, email = form.elements.email, button = form.querySelector('button'),
         status = form.querySelector('.contact-status');
 
-  box.addEventListener('input', () => {
+  const reset = () => {
     if (button.textContent === 'Sent') { button.textContent = 'Send'; button.disabled = false; }
     status.textContent = '';
-  });
+  };
+  box.addEventListener('input', reset);
+  email.addEventListener('input', reset);
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!box.value.trim()) { box.focus(); return; }
+    if (!email.value.trim() || !email.checkValidity()) {
+      email.focus(); status.textContent = 'Please add your email.'; return;
+    }
     if (form.elements.botcheck.checked) return;
     button.disabled = true; button.textContent = 'Sending';
     status.textContent = '';
