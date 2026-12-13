@@ -148,10 +148,10 @@ def image_size(data):
     return None
 
 def wide(md_image):
-    """' class="wide"' for images much wider than tall (e.g. two charts side by side)."""
+    """' class="wide"' for landscape charts and diagrams, which need the full width to stay legible."""
     m = re.search(r"data:image/\w+;base64,([^)\s]+)", md_image)
     size = image_size(base64.b64decode(m.group(1))[:64]) if m else None
-    return ' class="wide"' if size and size[0] > 2.4 * size[1] else ""
+    return ' class="wide"' if size and size[0] > 1.9 * size[1] else ""
 
 def render(bl, ctx, refs=False):
     out, i = [], 0
@@ -191,8 +191,10 @@ def render(bl, ctx, refs=False):
                 isnum = lambda c: re.fullmatch(r"\**(?:[+−–-]?[\d.,]+\s?(?:%|pp)?(?:\s*/\s*[\d.,]+\s?%?)?(?:\s*\([^)]*\))?|[–-])\**", c.strip()) is not None
                 num = [bool(cells[1:]) and all(isnum(r[j]) for r in cells[1:] if j < len(r)) for j in range(len(cells[0]))]
                 cl = lambda j: ' class="num"' if j < len(num) and num[j] else ""
-                h = "".join(f"<th{cl(j)}>{inline(c, ctx)}</th>" for j, c in enumerate(cells[0]))
-                b = "".join("<tr>" + "".join(f"<td{cl(j)}>{inline(c, ctx)}</td>" for j, c in enumerate(r)) + "</tr>" for r in cells[1:])
+                # keep ranges such as (1–5) or 1500–1749 on one line inside table cells
+                cell = lambda c: re.sub(r"\(?\d[\d.,]*–\d[\d.,]*\)?", lambda m: f'<span class="nowrap">{m.group(0)}</span>', inline(c, ctx))
+                h = "".join(f"<th{cl(j)}>{cell(c)}</th>" for j, c in enumerate(cells[0]))
+                b = "".join("<tr>" + "".join(f"<td{cl(j)}>{cell(c)}</td>" for j, c in enumerate(r)) + "</tr>" for r in cells[1:])
                 dense = ' class="dense"' if len(cells[0]) >= 5 else ""
                 out.append(f'<div class="table-scroll"><table{dense}><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>')
         i += 1
@@ -317,7 +319,8 @@ def web_page(title, authors, lead_html, body, slug, psyarxiv, blog=None):
 
 def print_page(title, authors, lead_html, body):
     t = html.escape(title)
-    head = html.escape(title).replace('"', "'")
+    # running header: the short title (before a colon) when there is one, so it fits on one line
+    head = html.escape(title.split(":")[0] if ":" in title else title).replace('"', "'")
     return f"""<!doctype html>
 <html lang="en">
 <head>

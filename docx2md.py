@@ -91,14 +91,13 @@ def convert(path):
         out = re.sub(r"\*\*(\s*)\*\*", r"\1", out)  # bold runs split by a stray break
         return re.sub(r"[ \t]+", " ", out).strip(), imgs
 
+    styles = {s.style_id: s for s in d.styles}
+
     def style(el):
         ppr = el.find(qn("w:pPr"))
         st = ppr.find(qn("w:pStyle")) if ppr is not None else None
         sid = st.get(qn("w:val")) if st is not None else ""
-        try:
-            return d.styles.get_by_id(sid).name if sid else "Normal"
-        except Exception:
-            return sid
+        return styles[sid].name if sid in styles else (sid or "Normal")
 
     # list numbering: which lists are numbered and which are bullets
     fmt = {}
@@ -114,13 +113,23 @@ def convert(path):
         pass
 
     def list_mark(el):
+        # numbering can sit on the paragraph or on its style (Word's List Bullet / List Number)
+        nprs = []
         ppr = el.find(qn("w:pPr"))
-        npr = ppr.find(qn("w:numPr")) if ppr is not None else None
-        if npr is None or npr.find(qn("w:numId")) is None:
-            return None
-        nid = npr.find(qn("w:numId")).get(qn("w:val"))
-        lvl = npr.find(qn("w:ilvl")).get(qn("w:val")) if npr.find(qn("w:ilvl")) is not None else "0"
-        if nid == "0":
+        if ppr is not None and ppr.find(qn("w:numPr")) is not None:
+            nprs.append(ppr.find(qn("w:numPr")))
+        st = ppr.find(qn("w:pStyle")) if ppr is not None else None
+        s = styles.get(st.get(qn("w:val"))) if st is not None else None
+        for _ in range(10):
+            if s is None:
+                break
+            sp = s.element.pPr
+            if sp is not None and sp.find(qn("w:numPr")) is not None:
+                nprs.append(sp.find(qn("w:numPr")))
+            s = s.base_style
+        get = lambda tag: next((n.find(qn(tag)).get(qn("w:val")) for n in nprs if n.find(qn(tag)) is not None), None)
+        nid, lvl = get("w:numId"), get("w:ilvl") or "0"
+        if nid in (None, "0"):
             return None
         return "-" if fmt.get((nid, lvl), "decimal") == "bullet" else "1."
 
@@ -169,6 +178,7 @@ def convert(path):
             lines += [im, ""]
     # list items sit on consecutive lines; everything else is separated by a blank line
     md = "\n".join(l for l in lines if l is not None)
+    md = re.sub(r"^((?:- |1\. ).*)\n(?!- |1\. |\n)", r"\1\n\n", md, flags=re.M)  # a list ends before what follows
     return re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
 
 if __name__ == "__main__":
