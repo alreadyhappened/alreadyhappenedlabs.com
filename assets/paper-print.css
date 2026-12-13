@@ -94,6 +94,12 @@ th, td { padding: 2pt 8pt; text-align: left; }
 thead th { border-top: 0.8pt solid #000; border-bottom: 0.5pt solid #000; }
 tbody tr:last-child td { border-bottom: 0.8pt solid #000; }
 th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.num { white-space: nowrap; }
+th { vertical-align: bottom; }
+td { vertical-align: top; }
+table { hyphens: manual; -webkit-hyphens: manual; }
+table.dense { font-size: 8.5pt; line-height: 10.5pt; }
+table.dense th, table.dense td { padding: 1.5pt 5pt; }
 figure.table figcaption { margin: 0 0 6pt; }
 figure.table table { margin: 0 auto; }
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Turn a working paper written in the Google Docs template into a site page + PDF.
 
-1. In Google Docs: File > Download > Markdown (.md)
+1. In Google Docs: File > Download > Microsoft Word (.docx)   (Markdown (.md) works too)
 2. Run:
-     python3 make_paper.py ~/Downloads/my-paper.md --psyarxiv https://osf.io/preprints/psyarxiv/xxxxx
+     python3 make_paper.py ~/Downloads/my-paper.docx --date "November 2026" --tag "Digital Minds"
 
 Creates papers/<slug>.html, papers/<slug>.pdf and papers/<slug>/ (images), and
 adds the paper to the top of the Working papers page. Running it again for the
@@ -17,6 +17,7 @@ Options:
                    e.g. ../blog/i-analysed-58406-portraits-to-see.html
   --slug NAME      file name to use (default: made from the title)
   --date "Month Year"  shown under the title on the Working papers list
+  --tag NAME       topic label beside the title on the Working papers list, e.g. "Digital Minds"
   --keep-print     keep the intermediate print HTML (for checking the PDF layout)
 """
 import argparse, base64, html, re, shutil, subprocess, sys
@@ -87,6 +88,8 @@ def fmt(s):
     def sup(m):
         nums = re.findall(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]+", m.group(0))
         return "<sup>" + ",".join(f'<a href="#ref-{n.translate(SUP)}">{n.translate(SUP)}</a>' for n in nums) + "</sup>"
+    # a lone letter with ² or ³ is maths (R², x³), not a citation
+    s = re.sub(r"(?<![\w])([A-Za-z])([²³])", lambda m: f"{m.group(1)}<sup>{m.group(2).translate(SUP)}</sup>", s)
     s = re.sub(SUP_RUN, sup, s)
     return s
 
@@ -184,12 +187,14 @@ def render(bl, ctx, refs=False):
             cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
             if cells:
                 # columns of figures are right-aligned
-                isnum = lambda c: re.fullmatch(r"\**[\d.,%–−-]+\**", c) is not None
+                # figures such as 52.8% (48.0–57.4%), −0.83, 123 / 200 (61.5%), +25.3 pp or –
+                isnum = lambda c: re.fullmatch(r"\**(?:[+−–-]?[\d.,]+\s?(?:%|pp)?(?:\s*/\s*[\d.,]+\s?%?)?(?:\s*\([^)]*\))?|[–-])\**", c.strip()) is not None
                 num = [bool(cells[1:]) and all(isnum(r[j]) for r in cells[1:] if j < len(r)) for j in range(len(cells[0]))]
                 cl = lambda j: ' class="num"' if j < len(num) and num[j] else ""
                 h = "".join(f"<th{cl(j)}>{inline(c, ctx)}</th>" for j, c in enumerate(cells[0]))
                 b = "".join("<tr>" + "".join(f"<td{cl(j)}>{inline(c, ctx)}</td>" for j, c in enumerate(r)) + "</tr>" for r in cells[1:])
-                out.append(f"<table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>")
+                dense = ' class="dense"' if len(cells[0]) >= 5 else ""
+                out.append(f'<div class="table-scroll"><table{dense}><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>')
         i += 1
     return "\n".join(out)
 
@@ -348,25 +353,43 @@ def make_pdf(html_path, pdf_path):
                     "--virtual-time-budget=5000", f"--print-to-pdf={pdf_path}", html_path.as_uri()],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-def add_to_list(title, date, slug):
+def add_to_list(title, date, slug, tag=None):
+    """Put the paper on the Working papers page: in its old place if it is already listed, else at the top.
+    A date or tag not given is kept from the existing entry."""
     f = SITE / "papers.html"
     s = f.read_text()
-    s = re.sub(rf'\n    <li data-slug="{re.escape(slug)}">.*?</li>', "", s, flags=re.S)
+    old = re.search(rf'\n    <li data-slug="{re.escape(slug)}">(.*?)</li>', s, flags=re.S)
+    if old:
+        keep = lambda pat: (lambda m: html.unescape(m.group(1)) if m else None)(re.search(pat, old.group(1)))
+        tag = tag if tag is not None else keep(r'<span class="tag">(.*?)</span>')
+        date = date if date is not None else keep(r'<p class="date">(.*?)</p>')
     item = (f'\n    <li data-slug="{slug}"><a href="papers/{slug}.html">{html.escape(title)}</a>'
+            + (f'<span class="tag">{html.escape(tag)}</span>' if tag else "")
             + (f'<p class="date">{html.escape(date)}</p>' if date else "") + "</li>")
-    s = s.replace("<!-- papers:start -->", "<!-- papers:start -->" + item, 1)
+    if old:
+        s = s[:old.start()] + item + s[old.end():]
+    else:
+        s = s.replace("<!-- papers:start -->", "<!-- papers:start -->" + item, 1)
     f.write_text(s)
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("markdown")
+    ap.add_argument("markdown", help="the paper: a .docx from Word or Google Docs, or Markdown")
     ap.add_argument("--psyarxiv")
     ap.add_argument("--blog")
     ap.add_argument("--slug")
     ap.add_argument("--date", help='month shown on the Working papers list, e.g. "August 2026"')
+    ap.add_argument("--tag", help='topic label shown beside the title on the Working papers list, e.g. "Digital Minds"')
     ap.add_argument("--keep-print", action="store_true")
     a = ap.parse_args()
-    title, authors, lead, sections = parse(Path(a.markdown).expanduser().read_text(encoding="utf-8"))
+    src = Path(a.markdown).expanduser()
+    if src.suffix.lower() == ".docx":
+        sys.path.insert(0, str(SITE))
+        from docx2md import convert
+        text = convert(src)
+    else:
+        text = src.read_text(encoding="utf-8")
+    title, authors, lead, sections = parse(text)
     slug = a.slug or slugify(title)
     papers = SITE / "papers"
     imgdir = papers / slug
@@ -374,14 +397,14 @@ def main():
         shutil.rmtree(imgdir)
 
     ctx = Ctx(slug, imgdir)
-    lead_html = "\n".join(f'<figure class="lead">{inline(l, ctx)}</figure>' for l in lead)
+    lead_html = "\n".join(f'<figure class="{"lead wide" if wide(l) else "lead"}">{inline(l, ctx)}</figure>' for l in lead)
     web_body = build_sections(sections, ctx, numbered=True)
     out = papers / f"{slug}.html"
     out.write_text(web_page(title, authors, lead_html, web_body, slug, a.psyarxiv, a.blog), encoding="utf-8")
 
     # same images, numbered sections, LaTeX-article styling
     ctx = Ctx(slug, imgdir)
-    lead_html = "\n".join(f'<figure class="lead">{inline(l, ctx)}</figure>' for l in lead)
+    lead_html = "\n".join(f'<figure class="{"lead wide" if wide(l) else "lead"}">{inline(l, ctx)}</figure>' for l in lead)
     pdf_body = build_sections(sections, ctx, numbered=True)
     tmp = papers / f"{slug}.print.html"
     tmp.write_text(print_page(title, authors, lead_html, pdf_body), encoding="utf-8")
@@ -389,8 +412,7 @@ def main():
     if not a.keep_print:
         tmp.unlink()
 
-    add_to_list(title, a.date, slug)
-    import subprocess, sys
+    add_to_list(title, a.date, slug, a.tag)
     subprocess.run([sys.executable, str(Path(__file__).with_name("stamp.py"))], check=True)
     print(f"Made papers/{slug}.html and papers/{slug}.pdf, and added it to the Working papers page.")
 

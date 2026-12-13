@@ -81,6 +81,14 @@
 .latex thead th { border-top: 1px solid #000; border-bottom: 1px solid #000; }
 .latex tbody tr:last-child td { border-bottom: 1px solid #000; }
 .latex th.num, .latex td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.latex td.num { white-space: nowrap; }
+.latex th { vertical-align: bottom; }
+.latex td { vertical-align: top; }
+.latex table { hyphens: manual; -webkit-hyphens: manual; }
+/* tables with many columns: smaller type, and they scroll sideways on a phone rather than overflow */
+.latex .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.latex table.dense { font-size: 0.8em; }
+.latex table.dense th, .latex table.dense td { padding: 0.2em 0.55em; }
 .latex figure.table figcaption { margin: 0 0 0.6em; }
 .latex figure.table table { margin: 0 auto; }
 
