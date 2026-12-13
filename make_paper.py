@@ -319,7 +319,7 @@ def web_page(title, authors, lead_html, body, slug, psyarxiv, blog=None):
 
 def print_page(title, authors, lead_html, body):
     t = html.escape(title)
-    # running header: the short title (before a colon) when there is one, so it fits on one line
+    # running header: the short title (before a colon) when there is one, and a touch smaller when long, so it fits on one line
     head = html.escape(title.split(":")[0] if ":" in title else title).replace('"', "'")
     return f"""<!doctype html>
 <html lang="en">
@@ -327,7 +327,7 @@ def print_page(title, authors, lead_html, body):
   <meta charset="utf-8">
   <title>{t}</title>
   <link rel="stylesheet" href="../assets/paper-print.css">
-  <style>@page {{ @top-left {{ content: "{head}"; }} }} @page :first {{ @top-left {{ content: none; }} }}</style>
+  <style>@page {{ @top-left {{ content: "{head}";{' font-size: 10pt;' if len(head) > 60 else ''} }} }} @page :first {{ @top-left {{ content: none; }} }}</style>
 </head>
 <body>
 <div class="fontload" aria-hidden="true"><span>0123456789</span><span class="c">{t}</span><span class="m">≥≤</span></div>

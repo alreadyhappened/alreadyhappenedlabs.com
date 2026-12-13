@@ -15,8 +15,8 @@
 @page {
   size: letter;
   margin: 76.1pt 88.3pt 76pt 88.3pt;
-  @top-left { content: ""; font-family: "LM Roman Caps 10"; font-size: 10.95pt; vertical-align: bottom; padding-bottom: 18pt; }
-  @top-right { content: counter(page); font-family: "LM Roman 10"; font-size: 10.95pt; vertical-align: bottom; padding-bottom: 18pt; }
+  @top-left { content: ""; width: calc(100% - 2.5em); white-space: nowrap; font-family: "LM Roman Caps 10"; font-size: 10.95pt; vertical-align: bottom; padding-bottom: 18pt; }
+  @top-right { content: counter(page); width: 2.5em; font-family: "LM Roman 10"; font-size: 10.95pt; vertical-align: bottom; padding-bottom: 18pt; }
 }
 @page :first {
   @top-left { content: none; }
