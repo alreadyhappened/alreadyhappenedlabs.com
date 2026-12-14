@@ -18,6 +18,8 @@ Options:
   --slug NAME      file name to use (default: made from the title)
   --date "Month Year"  shown under the title on the Working papers list
   --tag NAME       topic label beside the title on the Working papers list, e.g. "Digital Minds"
+  --cover FILE     cover image for the top of the web page: a stripped-down picture with no labels,
+                   shown in place of the lead figure (the PDF keeps the lead)
   --keep-print     keep the intermediate print HTML (for checking the PDF layout)
 """
 import argparse, base64, html, re, shutil, subprocess, sys
@@ -383,6 +385,7 @@ def main():
     ap.add_argument("--slug")
     ap.add_argument("--date", help='month shown on the Working papers list, e.g. "August 2026"')
     ap.add_argument("--tag", help='topic label shown beside the title on the Working papers list, e.g. "Digital Minds"')
+    ap.add_argument("--cover", help="a cover image for the top of the web page, in place of the lead figure (the PDF keeps its lead)")
     ap.add_argument("--keep-print", action="store_true")
     a = ap.parse_args()
     src = Path(a.markdown).expanduser()
@@ -401,6 +404,11 @@ def main():
 
     ctx = Ctx(slug, imgdir)
     lead_html = "\n".join(f'<figure class="{"lead wide" if wide(l) else "lead"}">{inline(l, ctx)}</figure>' for l in lead)
+    if a.cover:  # a cover image replaces the lead on the web page only; the PDF keeps the paper's own lead
+        cover = Path(a.cover).expanduser()
+        imgdir.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(cover, imgdir / f"cover{cover.suffix.lower()}")
+        lead_html = f'<figure class="lead wide cover"><img src="{slug}/cover{cover.suffix.lower()}" alt=""></figure>'
     web_body = build_sections(sections, ctx, numbered=True)
     out = papers / f"{slug}.html"
     out.write_text(web_page(title, authors, lead_html, web_body, slug, a.psyarxiv, a.blog), encoding="utf-8")
